@@ -1,4 +1,4 @@
-name: authprobe
+name: authprobe API Security Test
 description: Test whether an API really enforces authentication and authorization (401/403) and publish SARIF/JUnit/HTML reports.
 author: Jitendra Rout
 inputs:
