@@ -11,7 +11,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v6
       with: { node-version: 22 }
     - shell: bash
       # Inputs are passed via the environment and split with shlex, never interpolated into shell source,
