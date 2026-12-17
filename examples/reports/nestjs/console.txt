@@ -1,0 +1,11 @@
+authprobe: 1010 checks - 774 pass, 59 fail, 177 skip, 0 error. Reports in /home/claude/authprobe_patched/examples/reports/nestjs/
+Coverage: 8 endpoints discovered (6 in spec+code, 1 spec only, 1 code only); 8 received requests (8 reached the authentication layer, 0 only got answers that say nothing about it, e.g. 400/404/5xx), 0 mutating skipped, 0 public skipped, 0 not testable (see report).
+Inventory (live): 1 documented but not served, 1 served but undocumented, 0 in code but not served; 0 endpoint(s) received no request (mutating or public, or nothing to send).
+Triage: 59 finding(s); 45 of them fall into 10 group(s) with a shared pattern (see "Findings grouped by likely cause" in the report)
+authprobe: 1 endpoint(s) exist in code but in no spec (see report)
+authprobe: tokens ready (valid, low-privilege, non-allow-listed client, expired)
+authprobe: pre-flight: 3 write endpoint(s) will receive real authenticated requests (1 POST, 1 PUT/PATCH, 1 DELETE) and may change or delete data (list them first with --list). Stop now (Ctrl+C) if this is not a disposable environment; --no-mutating turns writes off.
+authprobe: WARNING --include-mutating sends real authenticated requests (baseline) to mutating endpoints. Use disposable staging data only.
+authprobe: 1 route(s) declare a guard in code but answered 2xx without credentials: GET /api/shadow (see "Source versus service" in the report)
+authprobe: 177 skipped (not a pass). Main reasons: TENANT-001 x7: endpoint takes no tenant/account header | AUTHZ-002 x6: not a declared owned resource (--owned-resources) | AUTHZ-007 x6: not a declared resource of the other user (--other-owned-resources). Full list: --export-review-packet
+authprobe: run ap-9337f9e1 created 17 record(s) via POST (ids in report.json "created"); every request carried X-Authprobe-Run: ap-9337f9e1

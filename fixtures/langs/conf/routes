@@ -1,0 +1,2 @@
+GET     /play/ping     controllers.Home.ping
+POST    /play/items    controllers.Home.add

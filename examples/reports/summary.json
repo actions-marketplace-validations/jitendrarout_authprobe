@@ -1,0 +1,182 @@
+[
+  {
+    "name": "express",
+    "port": 18101,
+    "kind": "native",
+    "note": "allow-list not enforced; /api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 771,
+      "fail": 64,
+      "skip": 175,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "flask",
+    "port": 18102,
+    "kind": "native",
+    "note": "exp ignored; /api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 758,
+      "fail": 77,
+      "skip": 175,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "fastapi",
+    "port": 18103,
+    "kind": "native",
+    "note": "/api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 785,
+      "fail": 49,
+      "skip": 176,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "go",
+    "port": 18104,
+    "kind": "native",
+    "note": "token accepted in URL query; /api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 780,
+      "fail": 54,
+      "skip": 176,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "php",
+    "port": 18105,
+    "kind": "native",
+    "note": "alg:none accepted; /api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 758,
+      "fail": 78,
+      "skip": 174,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "rust",
+    "port": 18106,
+    "kind": "native",
+    "note": "/api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 787,
+      "fail": 49,
+      "skip": 174,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "nestjs",
+    "port": 18107,
+    "kind": "real NestJS 10",
+    "note": "CORS reflects any Origin with credentials; /api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 774,
+      "fail": 59,
+      "skip": 177,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "java-spring",
+    "port": 18108,
+    "kind": "Spring-style shim (JDK HttpServer)",
+    "note": "/api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 768,
+      "fail": 66,
+      "skip": 176,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "ruby-sinatra",
+    "port": 18109,
+    "kind": "Sinatra-style shim (raw TCPServer)",
+    "note": "trusts X-Forwarded-For: 127.0.0.1 to skip auth; /api/shadow open",
+    "summary": {
+      "total": 1010,
+      "pass": 775,
+      "fail": 59,
+      "skip": 176,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  },
+  {
+    "name": "php-laravel",
+    "port": 18110,
+    "kind": "Laravel-style shim (php -S)",
+    "note": "accepts any scheme word, not just Bearer; /api/shadow open",
+    "summary": {
+      "total": 1011,
+      "pass": 764,
+      "fail": 72,
+      "skip": 175,
+      "error": 0
+    },
+    "coverage": {
+      "discovered": 8,
+      "tested": 8,
+      "undocumented": 1
+    }
+  }
+]

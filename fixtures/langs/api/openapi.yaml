@@ -1,0 +1,12 @@
+openapi: 3.0.3
+info: { title: t, version: '1' }
+servers: [{ url: /v1 }]
+security: [{ bearerAuth: [] }]
+paths:
+  /pets:
+    get: {}
+    post: {}
+  /pets/{petId}:
+    get: {}
+  /health:
+    get: { security: [] }

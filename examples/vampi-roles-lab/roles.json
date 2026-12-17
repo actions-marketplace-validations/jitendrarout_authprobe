@@ -1,0 +1,140 @@
+{
+  "roles": {
+    "admin": {
+      "tokenCmd": "python3 get_token.py admin pass1",
+      "allow": [
+        "*"
+      ],
+      "ids": {
+        "username": "name3",
+        "rid": "1"
+      },
+      "samples": [
+        {
+          "match": "GET /books/v1/{book_title}",
+          "path": "/books/v1/lab-fixed-book"
+        },
+        {
+          "match": "POST /books/v1",
+          "body": {
+            "book_title": "lab-admin-book",
+            "secret": "s-admin"
+          }
+        },
+        {
+          "match": "GET /hr/{rest}",
+          "path": "/hr/status"
+        },
+        {
+          "match": "POST /hr/{rest}",
+          "path": "/hr/notes/1/publish",
+          "query": {
+            "dry_run": "1"
+          },
+          "body": {
+            "title": "t-admin"
+          }
+        }
+      ]
+    },
+    "librarian": {
+      "tokenCmd": "python3 get_token.py lib1 pass1",
+      "allow": [
+        "/staff/*",
+        "POST /books/v1",
+        "GET /books/v1/{title}",
+        "GET /me",
+        "/users/v1/{username}/*",
+        "POST /auth/logout",
+        "/records/*",
+        "/hr/*",
+        "/oauth/*",
+        "/csrf/*",
+        "/lab/*"
+      ],
+      "deny": [
+        "/admin/*"
+      ],
+      "ids": {
+        "username": "lib1",
+        "rid": "3"
+      },
+      "samples": [
+        {
+          "match": "GET /books/v1/{book_title}",
+          "path": "/books/v1/lab-fixed-book"
+        },
+        {
+          "match": "POST /books/v1",
+          "body": {
+            "book_title": "lab-librarian-book",
+            "secret": "s-librarian"
+          }
+        },
+        {
+          "match": "GET /hr/{rest}",
+          "path": "/hr/status"
+        },
+        {
+          "match": "POST /hr/{rest}",
+          "path": "/hr/notes/1/publish",
+          "query": {
+            "dry_run": "1"
+          },
+          "body": {
+            "title": "t-librarian"
+          }
+        }
+      ]
+    },
+    "member": {
+      "tokenCmd": "python3 get_token.py name1 pass1",
+      "allow": [
+        "GET /books/v1/{title}",
+        "GET /me",
+        "/users/v1/{username}/*",
+        "POST /auth/logout",
+        "/records/*",
+        "/hr/*",
+        "/oauth/*",
+        "/csrf/*",
+        "/lab/*"
+      ],
+      "deny": [
+        "/admin/*",
+        "/staff/*"
+      ],
+      "ids": {
+        "username": "name1",
+        "rid": "1"
+      },
+      "samples": [
+        {
+          "match": "GET /books/v1/{book_title}",
+          "path": "/books/v1/lab-fixed-book"
+        },
+        {
+          "match": "POST /books/v1",
+          "body": {
+            "book_title": "lab-member-book",
+            "secret": "s-member"
+          }
+        },
+        {
+          "match": "GET /hr/{rest}",
+          "path": "/hr/status"
+        },
+        {
+          "match": "POST /hr/{rest}",
+          "path": "/hr/notes/1/publish",
+          "query": {
+            "dry_run": "1"
+          },
+          "body": {
+            "title": "t-member"
+          }
+        }
+      ]
+    }
+  }
+}

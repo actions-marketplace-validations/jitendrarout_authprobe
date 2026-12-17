@@ -1,0 +1,42 @@
+{
+  "environments": {
+    "nonprod": {
+      "baseUrl": "https://api.uat.example.com",
+      "token": {
+        "url": "https://idp.uat.example.com/oauth2/token",
+        "clientIdEnv": "UAT_CLIENT_ID",
+        "clientSecretEnv": "UAT_CLIENT_SECRET",
+        "scope": "api.read",
+        "audience": "https://api.uat.example.com"
+      },
+      "lowPrivToken": {
+        "clientIdEnv": "UAT_LOW_CLIENT_ID",
+        "clientSecretEnv": "UAT_LOW_CLIENT_SECRET"
+      },
+      "unlistedToken": {
+        "clientIdEnv": "UAT_ROGUE_CLIENT_ID",
+        "clientSecretEnv": "UAT_ROGUE_CLIENT_SECRET"
+      },
+      "otherUserToken": {
+        "grant": "password",
+        "clientIdEnv": "UAT_CLIENT_ID",
+        "clientSecretEnv": "UAT_CLIENT_SECRET",
+        "usernameEnv": "UAT_USER2",
+        "passwordEnv": "UAT_USER2_PW"
+      }
+    },
+    "prod": {
+      "baseUrl": "https://api.example.com",
+      "token": {
+        "url": "https://idp.example.com/oauth2/token",
+        "clientIdEnv": "PROD_CLIENT_ID",
+        "clientSecretEnv": "PROD_CLIENT_SECRET",
+        "scope": "api.read"
+      },
+      "unlistedToken": {
+        "clientIdEnv": "PROD_ROGUE_CLIENT_ID",
+        "clientSecretEnv": "PROD_ROGUE_CLIENT_SECRET"
+      }
+    }
+  }
+}

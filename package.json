@@ -1,0 +1,64 @@
+{
+  "name": "authprobe",
+  "version": "0.12.1",
+  "description": "authprobe: API authentication and authorization test tool. Finds endpoints that answer when they should return 401/403 (missing, forged and expired JWTs, BOLA/IDOR, role escalation, session and OAuth checks). One file, no install. SARIF, JUnit, JSON, HTML reports.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "authprobe": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run bundle && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && node scripts/check-release.mjs",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "keywords": [
+    "authprobe",
+    "api-security",
+    "api-testing",
+    "authentication",
+    "authorization",
+    "401",
+    "403",
+    "bola",
+    "idor",
+    "broken-access-control",
+    "owasp",
+    "owasp-api-top-10",
+    "jwt",
+    "oauth",
+    "rbac",
+    "penetration-testing",
+    "security-testing",
+    "dast",
+    "sarif",
+    "devsecops"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3"
+  },
+  "author": "Jitendra Rout",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jitendrarout/authprobe.git"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}

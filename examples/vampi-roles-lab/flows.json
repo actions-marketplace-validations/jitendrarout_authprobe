@@ -1,0 +1,29 @@
+{
+  "flows": [
+    {
+      "name": "another user cannot read a book's secret",
+      "severity": "high",
+      "description": "The first user adds a book with a secret; a second user must not be able to read that secret.",
+      "steps": [
+        { "as": "main", "request": "POST /books/v1", "body": { "book_title": "flow-{{rand}}", "secret": "sec-{{rand}}" }, "expect": "2xx", "setup": true },
+        { "as": "other", "request": "GET /books/v1/flow-{{rand}}", "expect": "hidden", "bodyNotContains": ["sec-{{rand}}"] },
+        { "as": "none", "request": "GET /books/v1/flow-{{rand}}", "expect": "denied" }
+      ]
+    },
+    {
+      "name": "another user cannot change someone else's email",
+      "severity": "high",
+      "steps": [
+        { "as": "other", "request": "PUT /users/v1/name1/email", "body": { "email": "lab-{{rand}}@example.com" }, "expect": "hidden" }
+      ]
+    },
+    {
+      "name": "publishing through the hand-written router needs a sign-in",
+      "severity": "high",
+      "steps": [
+        { "as": "main", "request": "POST /hr/notes/1/publish", "query": { "dry_run": "1" }, "body": { "title": "t-{{rand}}" }, "expect": "2xx", "setup": true },
+        { "as": "none", "request": "POST /hr/notes/1/publish", "query": { "dry_run": "1" }, "body": { "title": "t-{{rand}}" }, "expect": "denied" }
+      ]
+    }
+  ]
+}

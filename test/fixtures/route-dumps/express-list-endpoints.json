@@ -1,0 +1,126 @@
+[
+ {
+  "path": "/api/v1/admin/users",
+  "methods": [
+   "GET"
+  ],
+  "middlewares": [
+   "anonymous"
+  ]
+ },
+ {
+  "path": "/api/v1/admin/users/:id/roles/:roleId",
+  "methods": [
+   "DELETE"
+  ],
+  "middlewares": [
+   "anonymous"
+  ]
+ },
+ {
+  "path": "/api/v1/orders/:orderId",
+  "methods": [
+   "GET",
+   "PUT"
+  ],
+  "middlewares": [
+   "anonymous",
+   "anonymous"
+  ]
+ },
+ {
+  "path": "/api/v1/orders",
+  "methods": [
+   "POST"
+  ],
+  "middlewares": [
+   "anonymous"
+  ]
+ },
+ {
+  "path": "/healthz",
+  "methods": [
+   "GET"
+  ],
+  "middlewares": [
+   "anonymous"
+  ]
+ },
+ {
+  "path": "/ping",
+  "methods": [
+   "ACL",
+   "BIND",
+   "CHECKOUT",
+   "CONNECT",
+   "COPY",
+   "DELETE",
+   "GET",
+   "HEAD",
+   "LINK",
+   "LOCK",
+   "M-SEARCH",
+   "MERGE",
+   "MKACTIVITY",
+   "MKCALENDAR",
+   "MKCOL",
+   "MOVE",
+   "NOTIFY",
+   "OPTIONS",
+   "PATCH",
+   "POST",
+   "PROPFIND",
+   "PROPPATCH",
+   "PURGE",
+   "PUT",
+   "QUERY",
+   "REBIND",
+   "REPORT",
+   "SEARCH",
+   "SOURCE",
+   "SUBSCRIBE",
+   "TRACE",
+   "UNBIND",
+   "UNLINK",
+   "UNLOCK",
+   "UNSUBSCRIBE"
+  ],
+  "middlewares": [
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous",
+   "anonymous"
+  ]
+ }
+]

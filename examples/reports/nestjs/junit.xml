@@ -1,0 +1,1015 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="authprobe" tests="1010" failures="59" errors="0" skipped="177" timestamp="2026-12-16T21:17:31.516Z">
+    <testcase classname="HDR-001" name="HDR-001 GET /api/items/{id} [response headers]"><failure message="missing or weak: X-Content-Type-Options: nosniff; X-Frame-Options or CSP frame-ancestors; Content-Security-Policy (HTTP 401) [host-wide check]">expected compliant response</failure></testcase>
+    <testcase classname="CORS-001" name="CORS-001 GET /api/items/{id} [arbitrary origin]"><failure message="reflects origin &quot;https://authprobe.invalid&quot; with credentials allowed (HTTP 401) [host-wide check]">expected compliant response</failure></testcase>
+    <testcase classname="CORS-001" name="CORS-001 GET /api/items/{id} [null origin]"><failure message="reflects origin &quot;null&quot; with credentials allowed (HTTP 401) [host-wide check]">expected compliant response</failure></testcase>
+    <testcase classname="CORS-001" name="CORS-001 GET /api/items/{id} [null origin preflight]"><failure message="reflects origin &quot;null&quot; with credentials allowed (HTTP 204) [host-wide check]">expected compliant response</failure></testcase>
+    <testcase classname="TLS-001" name="TLS-001 GET /api/items/{id}"><skipped message="target is not https"/></testcase>
+    <testcase classname="RATE-001" name="RATE-001 GET /api/items/{id} [burst of invalid-token requests]"><failure message="40 rapid requests with bad credentials were all answered (401x40); no rate limiting or lockout observed [host-wide check]">expected throttling after repeated failed authentication</failure></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="VER-001" name="VER-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="MASS-001" name="MASS-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 GET /api/public/health"><skipped message="endpoint is declared public"/></testcase>
+    <testcase classname="MASS-002" name="MASS-002 GET /api/public/health"><skipped message="not a create/update method"/></testcase>
+    <testcase classname="PUBLIC-001" name="PUBLIC-001 GET /api/public/health [declared-public endpoint without credentials]"></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 GET /api/items/{id} [no Authorization header]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/items/{id} [empty bearer value]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/items/{id} [garbage token]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/items/{id} [wrong scheme (Basic)]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/items/{id} [valid token under wrong scheme (Token)]"></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 GET /api/items/{id} [alg:none token]"></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 GET /api/items/{id} [altered signature]"></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 GET /api/items/{id} [tampered payload, original signature]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 with empty secret]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;random&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;changeme&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;password&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;123456&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;12345678&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;jwt&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;jwtsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;jwt_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;jwt-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;secretkey&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;SECRET_KEY&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;supersecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;super-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;topsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;mysecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;my_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;your-256-bit-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;your_secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;default&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;admin&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;test&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;dev&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;development&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;local&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;letmein&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;qwerty&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;flask&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;django&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;express&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;shhhhh&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;keyboard cat&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;s3cr3t&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;HS256&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/items/{id} [HS256 signed with the common secret &quot;[REDACTED]&quot;]"><failure message="HTTP 200 (HS256 signed with the common secret &quot;[REDACTED]&quot;)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 GET /api/items/{id} [expired token]"></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 GET /api/items/{id}"><skipped message="endpoint not declared as privileged (spec scopes, @RolesAllowed-style annotation, or --restricted)"/></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 GET /api/items/{id}"><skipped message="not a declared owned resource (--owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 GET /api/items/{id}"><skipped message="not a declared resource of the other user (--other-owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 GET /api/items/{id} [valid token issued to a non-allow-listed client]"></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 GET /api/items/{id} [signed JWT with unregistered client id]"></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 GET /api/items/{id} [access_token query parameter]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 GET /api/items/{id} [HEAD without credentials]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/items/{id} [trailing slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/items/{id} [double slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/items/{id} [path parameter ;]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/items/{id} [upper-case path]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/items/{id} [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/items/{id} [X-Original-URL: /health]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/items/{id} [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 GET /api/items/{id} [kid traversal + external jku, empty-key HS256]"></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 GET /api/items/{id} [unauthenticated request, inspect error response]"></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 GET /api/items/{id} [CORS preflight from https://untrusted.invalid]"><failure message="reflects untrusted origin with credentials allowed (HTTP 204)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 GET /api/items/{id} [signed token without exp]"><failure message="HTTP 200 (signed token without exp)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 GET /api/items/{id} [signed nbf one hour in the future]"><failure message="HTTP 200 (signed nbf one hour in the future)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 GET /api/items/{id} [signed signed token with exp=1]"></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 GET /api/items/{id} [signed aud swapped]"><failure message="HTTP 200 (signed aud swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 GET /api/items/{id} [signed aud and azp removed]"><failure message="HTTP 200 (signed aud and azp removed)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 GET /api/items/{id} [signed iss swapped]"><failure message="HTTP 200 (signed iss swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/items/{id} [Bearer null]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/items/{id} [Bearer undefined]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/items/{id} [Bearer [object Object]]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/items/{id} [scheme with no value]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/items/{id} [whitespace-only token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/items/{id} [BEARER with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/items/{id} [bearer (lower case) with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/items/{id} [valid token under lower-case &quot;bearer&quot;]"><failure message="valid token rejected under lower-case &quot;bearer&quot; (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 GET /api/items/{id} [8 KB token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/items/{id} [SQL injection in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/items/{id} [SQL UNION in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/items/{id} [XSS probe in token]"></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 GET /api/items/{id} [valid then garbage Authorization header]"><failure message="HTTP 200 (valid then garbage Authorization header)">expected any non-2xx response</failure></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 GET /api/items/{id} [garbage then valid Authorization header]"></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 GET /api/items/{id} [random opaque token]"></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 GET /api/items/{id}"><skipped message="the supplied valid token is a JWT, so the API appears to use JWT access tokens (see AUTHZ-005)"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/items/{id} [unauthenticated request]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/items/{id} [garbage bearer token]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [POST without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [PUT without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [PATCH without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [DELETE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [HEAD without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [OPTIONS without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [TRACE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [AUTHPROBE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/items/{id} [JEFF without credentials]"></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 GET /api/items/{id}"><skipped message="endpoint does not take a request body"/></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [SQL: boolean tautology (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [SQL: stacked select (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [SQL: UNION (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [XSS: script tag (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [XSS: attribute breakout (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [Path traversal (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [Null byte (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/items/{id} [Template expression (path)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: trailing slash]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: double slash prefix]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: double slash inside]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: encoded dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: path-parameter suffix (;x=1)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: matrix-style bypass (..;/)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: .json extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: .css extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: encoded trailing char]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: case-flipped segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/items/{id} [path variant: percent-encoded first letter]"></testcase>
+    <testcase classname="VER-001" name="VER-001 GET /api/items/{id}"><skipped message="path has no version segment"/></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/items/{id} [POST with X-HTTP-Method-Override: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/items/{id} [POST with X-HTTP-Method: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/items/{id} [POST with X-Method-Override: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/items/{id} [POST with ?_method=GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/items/{id} [HEAD without credentials]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Real-IP: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [Forwarded: for=127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Client-IP / True-Client-IP / X-Originating-IP]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Custom-IP-Authorization: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Forwarded-User / X-Remote-User: admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-User-Id / X-Role / X-Admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Internal / X-Authenticated flags]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/items/{id} [X-Original-URL: / (rewrite)]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via X-Auth-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via X-Access-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via X-API-Key header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via access_token cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via token / jwt / session cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via ?token= query parameter]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/items/{id} [valid token via ?api_key= / ?jwt= query parameter]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [signature removed (empty third segment)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [signature segment absent (two segments)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [unsigned token with alg &quot;NONE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [unsigned token with alg &quot;None&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [unsigned token with alg &quot;nOnE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [kid &quot;../../../../../../dev/null&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [kid &quot;x&#39; UNION SELECT &#39;authprobe&#39;-&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [kid &quot;/proc/sys/kernel/randomize_v&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [kid path-traversal signed with the guessed key &quot;0&quot; (/proc/sys/kernel/randomize_va_space)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/items/{id} [HS256 token signed with the key &quot;secret&quot;]"></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 GET /api/items/{id}"><skipped message="none of --id-token-env, --refresh-token-env, --other-env-token-env, --revoked-token-env supplied"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/items/{id} [no credentials]"></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/items/{id} [garbage token]"></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 GET /api/items/{id} [valid token, response headers]"><failure message="no Cache-Control header (HTTP 200)">expected compliant response</failure></testcase>
+    <testcase classname="MASS-001" name="MASS-001 GET /api/items/{id}"><skipped message="not a create/update method"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 GET /api/items/{id}"><skipped message="endpoint takes no tenant/account header"/></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 PUT /api/items/{id} [no Authorization header]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 PUT /api/items/{id} [empty bearer value]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 PUT /api/items/{id} [garbage token]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 PUT /api/items/{id} [wrong scheme (Basic)]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 PUT /api/items/{id} [valid token under wrong scheme (Token)]"></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 PUT /api/items/{id} [alg:none token]"></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 PUT /api/items/{id} [altered signature]"></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 PUT /api/items/{id} [tampered payload, original signature]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 with empty secret]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;random&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;changeme&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;password&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;123456&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;12345678&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;jwt&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;jwtsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;jwt_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;jwt-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;secretkey&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;SECRET_KEY&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;supersecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;super-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;topsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;mysecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;my_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;your-256-bit-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;your_secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;default&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;admin&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;test&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;dev&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;development&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;local&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;letmein&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;qwerty&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;flask&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;django&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;express&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;shhhhh&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;keyboard cat&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;s3cr3t&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;HS256&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 PUT /api/items/{id} [HS256 signed with the common secret &quot;[REDACTED]&quot;]"><failure message="HTTP 200 (HS256 signed with the common secret &quot;[REDACTED]&quot;)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 PUT /api/items/{id} [expired token]"></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 PUT /api/items/{id}"><skipped message="endpoint not declared as privileged (spec scopes, @RolesAllowed-style annotation, or --restricted)"/></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 PUT /api/items/{id}"><skipped message="not a declared owned resource (--owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 PUT /api/items/{id}"><skipped message="not a declared resource of the other user (--other-owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 PUT /api/items/{id} [valid token issued to a non-allow-listed client]"></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 PUT /api/items/{id} [signed JWT with unregistered client id]"></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 PUT /api/items/{id} [access_token query parameter]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 PUT /api/items/{id} [HEAD without credentials]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 PUT /api/items/{id} [GET without credentials]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 PUT /api/items/{id} [trailing slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 PUT /api/items/{id} [double slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 PUT /api/items/{id} [path parameter ;]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 PUT /api/items/{id} [upper-case path]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 PUT /api/items/{id} [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 PUT /api/items/{id} [X-Original-URL: /health]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 PUT /api/items/{id} [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 PUT /api/items/{id} [kid traversal + external jku, empty-key HS256]"></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 PUT /api/items/{id} [unauthenticated request, inspect error response]"></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 PUT /api/items/{id} [CORS preflight from https://untrusted.invalid]"><failure message="reflects untrusted origin with credentials allowed (HTTP 204)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 PUT /api/items/{id} [signed token without exp]"><failure message="HTTP 200 (signed token without exp)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 PUT /api/items/{id} [signed nbf one hour in the future]"><failure message="HTTP 200 (signed nbf one hour in the future)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 PUT /api/items/{id} [signed signed token with exp=1]"></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 PUT /api/items/{id} [signed aud swapped]"><failure message="HTTP 200 (signed aud swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 PUT /api/items/{id} [signed aud and azp removed]"><failure message="HTTP 200 (signed aud and azp removed)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 PUT /api/items/{id} [signed iss swapped]"><failure message="HTTP 200 (signed iss swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 PUT /api/items/{id} [Bearer null]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 PUT /api/items/{id} [Bearer undefined]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 PUT /api/items/{id} [Bearer [object Object]]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 PUT /api/items/{id} [scheme with no value]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 PUT /api/items/{id} [whitespace-only token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 PUT /api/items/{id} [BEARER with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 PUT /api/items/{id} [bearer (lower case) with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 PUT /api/items/{id} [valid token under lower-case &quot;bearer&quot;]"><failure message="valid token rejected under lower-case &quot;bearer&quot; (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 PUT /api/items/{id} [8 KB token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 PUT /api/items/{id} [SQL injection in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 PUT /api/items/{id} [SQL UNION in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 PUT /api/items/{id} [XSS probe in token]"></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 PUT /api/items/{id} [valid then garbage Authorization header]"><failure message="HTTP 200 (valid then garbage Authorization header)">expected any non-2xx response</failure></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 PUT /api/items/{id} [garbage then valid Authorization header]"></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 PUT /api/items/{id} [random opaque token]"></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 PUT /api/items/{id}"><skipped message="the supplied valid token is a JWT, so the API appears to use JWT access tokens (see AUTHZ-005)"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 PUT /api/items/{id} [unauthenticated request]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 PUT /api/items/{id} [garbage bearer token]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 PUT /api/items/{id} [malformed JSON body with a garbage token]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [GET without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [POST without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [PATCH without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [DELETE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [HEAD without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [OPTIONS without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [TRACE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [AUTHPROBE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 PUT /api/items/{id} [JEFF without credentials]"></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 PUT /api/items/{id} [10 MB body]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [SQL: boolean tautology (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [SQL: stacked select (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [SQL: UNION (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [XSS: script tag (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [XSS: attribute breakout (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [Path traversal (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [Null byte (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 PUT /api/items/{id} [Template expression (body)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: trailing slash]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: double slash prefix]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: double slash inside]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: encoded dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: path-parameter suffix (;x=1)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: matrix-style bypass (..;/)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: .json extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: .css extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: encoded trailing char]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: case-flipped segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 PUT /api/items/{id} [path variant: percent-encoded first letter]"></testcase>
+    <testcase classname="VER-001" name="VER-001 PUT /api/items/{id}"><skipped message="path has no version segment"/></testcase>
+    <testcase classname="METH-001" name="METH-001 PUT /api/items/{id} [GET with X-HTTP-Method-Override: PUT]"></testcase>
+    <testcase classname="METH-001" name="METH-001 PUT /api/items/{id} [GET with X-HTTP-Method: PUT]"></testcase>
+    <testcase classname="METH-001" name="METH-001 PUT /api/items/{id} [GET with X-Method-Override: PUT]"></testcase>
+    <testcase classname="METH-001" name="METH-001 PUT /api/items/{id} [GET with ?_method=PUT]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Real-IP: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [Forwarded: for=127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Client-IP / True-Client-IP / X-Originating-IP]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Custom-IP-Authorization: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Forwarded-User / X-Remote-User: admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-User-Id / X-Role / X-Admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Internal / X-Authenticated flags]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 PUT /api/items/{id} [X-Original-URL: / (rewrite)]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via X-Auth-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via X-Access-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via X-API-Key header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via access_token cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via token / jwt / session cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via ?token= query parameter]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 PUT /api/items/{id} [valid token via ?api_key= / ?jwt= query parameter]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [signature removed (empty third segment)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [signature segment absent (two segments)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [unsigned token with alg &quot;NONE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [unsigned token with alg &quot;None&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [unsigned token with alg &quot;nOnE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [kid &quot;../../../../../../dev/null&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [kid &quot;x&#39; UNION SELECT &#39;authprobe&#39;-&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [kid &quot;/proc/sys/kernel/randomize_v&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [kid path-traversal signed with the guessed key &quot;0&quot; (/proc/sys/kernel/randomize_va_space)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 PUT /api/items/{id} [HS256 token signed with the key &quot;secret&quot;]"></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 PUT /api/items/{id}"><skipped message="none of --id-token-env, --refresh-token-env, --other-env-token-env, --revoked-token-env supplied"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 PUT /api/items/{id} [no credentials]"></testcase>
+    <testcase classname="RESP-001" name="RESP-001 PUT /api/items/{id} [garbage token]"></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 PUT /api/items/{id} [valid token, response headers]"><failure message="no Cache-Control header (HTTP 200)">expected compliant response</failure></testcase>
+    <testcase classname="MASS-001" name="MASS-001 PUT /api/items/{id} [valid token with privileged properties added]"><skipped message="HTTP 400; the request was not accepted, so binding could not be observed (the body may need --bodies)"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 PUT /api/items/{id}"><skipped message="endpoint takes no tenant/account header"/></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 POST /api/items [no Authorization header]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 POST /api/items [empty bearer value]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 POST /api/items [garbage token]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 POST /api/items [wrong scheme (Basic)]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 POST /api/items [valid token under wrong scheme (Token)]"></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 POST /api/items [alg:none token]"></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 POST /api/items [altered signature]"></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 POST /api/items [tampered payload, original signature]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 with empty secret]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;random&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;changeme&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;password&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;123456&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;12345678&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;jwt&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;jwtsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;jwt_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;jwt-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;secretkey&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;SECRET_KEY&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;supersecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;super-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;topsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;mysecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;my_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;your-256-bit-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;your_secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;default&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;admin&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;test&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;dev&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;development&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;local&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;letmein&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;qwerty&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;flask&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;django&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;express&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;shhhhh&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;keyboard cat&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;s3cr3t&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;HS256&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 POST /api/items [HS256 signed with the common secret &quot;[REDACTED]&quot;]"><failure message="HTTP 201 (HS256 signed with the common secret &quot;[REDACTED]&quot;)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 POST /api/items [expired token]"></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 POST /api/items"><skipped message="endpoint not declared as privileged (spec scopes, @RolesAllowed-style annotation, or --restricted)"/></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 POST /api/items"><skipped message="not a declared owned resource (--owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 POST /api/items"><skipped message="not a declared resource of the other user (--other-owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 POST /api/items [valid token issued to a non-allow-listed client]"></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 POST /api/items [signed JWT with unregistered client id]"></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 POST /api/items [access_token query parameter]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 POST /api/items [HEAD without credentials]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 POST /api/items [GET without credentials]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 POST /api/items [trailing slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 POST /api/items [double slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 POST /api/items [path parameter ;]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 POST /api/items [upper-case path]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 POST /api/items [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 POST /api/items [X-Original-URL: /health]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 POST /api/items [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 POST /api/items [kid traversal + external jku, empty-key HS256]"></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 POST /api/items [unauthenticated request, inspect error response]"></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 POST /api/items [CORS preflight from https://untrusted.invalid]"><failure message="reflects untrusted origin with credentials allowed (HTTP 204)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 POST /api/items [signed token without exp]"><failure message="HTTP 201 (signed token without exp)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 POST /api/items [signed nbf one hour in the future]"><failure message="HTTP 201 (signed nbf one hour in the future)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 POST /api/items [signed signed token with exp=1]"></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 POST /api/items [signed aud swapped]"><failure message="HTTP 201 (signed aud swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 POST /api/items [signed aud and azp removed]"><failure message="HTTP 201 (signed aud and azp removed)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 POST /api/items [signed iss swapped]"><failure message="HTTP 201 (signed iss swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 POST /api/items [Bearer null]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 POST /api/items [Bearer undefined]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 POST /api/items [Bearer [object Object]]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 POST /api/items [scheme with no value]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 POST /api/items [whitespace-only token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 POST /api/items [BEARER with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 POST /api/items [bearer (lower case) with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 POST /api/items [valid token under lower-case &quot;bearer&quot;]"><failure message="valid token rejected under lower-case &quot;bearer&quot; (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 POST /api/items [8 KB token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 POST /api/items [SQL injection in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 POST /api/items [SQL UNION in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 POST /api/items [XSS probe in token]"></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 POST /api/items [valid then garbage Authorization header]"><failure message="HTTP 201 (valid then garbage Authorization header)">expected any non-2xx response</failure></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 POST /api/items [garbage then valid Authorization header]"></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 POST /api/items [random opaque token]"></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 POST /api/items"><skipped message="the supplied valid token is a JWT, so the API appears to use JWT access tokens (see AUTHZ-005)"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 POST /api/items [unauthenticated request]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 POST /api/items [garbage bearer token]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 POST /api/items [malformed JSON body with a garbage token]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [GET without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [PUT without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [PATCH without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [DELETE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [HEAD without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [OPTIONS without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [TRACE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [AUTHPROBE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 POST /api/items [JEFF without credentials]"></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 POST /api/items [10 MB body]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [SQL: boolean tautology (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [SQL: stacked select (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [SQL: UNION (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [XSS: script tag (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [XSS: attribute breakout (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [Path traversal (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [Null byte (body)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 POST /api/items [Template expression (body)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: trailing slash]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: double slash prefix]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: double slash inside]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: encoded dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: path-parameter suffix (;x=1)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: matrix-style bypass (..;/)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: .json extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: .css extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: encoded trailing char]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: case-flipped segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 POST /api/items [path variant: percent-encoded first letter]"></testcase>
+    <testcase classname="VER-001" name="VER-001 POST /api/items"><skipped message="path has no version segment"/></testcase>
+    <testcase classname="METH-001" name="METH-001 POST /api/items [GET with X-HTTP-Method-Override: POST]"></testcase>
+    <testcase classname="METH-001" name="METH-001 POST /api/items [GET with X-HTTP-Method: POST]"></testcase>
+    <testcase classname="METH-001" name="METH-001 POST /api/items [GET with X-Method-Override: POST]"></testcase>
+    <testcase classname="METH-001" name="METH-001 POST /api/items [GET with ?_method=POST]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Real-IP: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [Forwarded: for=127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Client-IP / True-Client-IP / X-Originating-IP]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Custom-IP-Authorization: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Forwarded-User / X-Remote-User: admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-User-Id / X-Role / X-Admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Internal / X-Authenticated flags]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 POST /api/items [X-Original-URL: / (rewrite)]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via X-Auth-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via X-Access-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via X-API-Key header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via access_token cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via token / jwt / session cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via ?token= query parameter]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 POST /api/items [valid token via ?api_key= / ?jwt= query parameter]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [signature removed (empty third segment)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [signature segment absent (two segments)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [unsigned token with alg &quot;NONE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [unsigned token with alg &quot;None&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [unsigned token with alg &quot;nOnE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [kid &quot;../../../../../../dev/null&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [kid &quot;x&#39; UNION SELECT &#39;authprobe&#39;-&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [kid &quot;/proc/sys/kernel/randomize_v&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [kid path-traversal signed with the guessed key &quot;0&quot; (/proc/sys/kernel/randomize_va_space)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 POST /api/items [HS256 token signed with the key &quot;secret&quot;]"></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 POST /api/items"><skipped message="none of --id-token-env, --refresh-token-env, --other-env-token-env, --revoked-token-env supplied"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 POST /api/items [no credentials]"></testcase>
+    <testcase classname="RESP-001" name="RESP-001 POST /api/items [garbage token]"></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 POST /api/items [valid token, response headers]"><failure message="no Cache-Control header (HTTP 201)">expected compliant response</failure></testcase>
+    <testcase classname="MASS-001" name="MASS-001 POST /api/items [valid token with privileged properties added]"><skipped message="HTTP 400; the request was not accepted, so binding could not be observed (the body may need --bodies)"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 POST /api/items"><skipped message="endpoint takes no tenant/account header"/></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 GET /api/admin/stats [no Authorization header]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/admin/stats [empty bearer value]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/admin/stats [garbage token]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/admin/stats [wrong scheme (Basic)]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/admin/stats [valid token under wrong scheme (Token)]"></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 GET /api/admin/stats [alg:none token]"></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 GET /api/admin/stats [altered signature]"></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 GET /api/admin/stats [tampered payload, original signature]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 with empty secret]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;random&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;changeme&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;password&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;123456&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;12345678&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;jwt&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;jwtsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;jwt_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;jwt-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;secretkey&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;SECRET_KEY&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;supersecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;super-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;topsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;mysecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;my_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;your-256-bit-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;your_secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;default&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;admin&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;test&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;dev&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;development&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;local&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;letmein&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;qwerty&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;flask&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;django&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;express&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;shhhhh&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;keyboard cat&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;s3cr3t&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;HS256&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/admin/stats [HS256 signed with the common secret &quot;[REDACTED]&quot;]"><failure message="HTTP 200 (HS256 signed with the common secret &quot;[REDACTED]&quot;)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 GET /api/admin/stats [expired token]"></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 GET /api/admin/stats [low-privilege token]"></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 GET /api/admin/stats [signed token with its scope/roles replaced]"></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 GET /api/admin/stats"><skipped message="not a declared owned resource (--owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 GET /api/admin/stats"><skipped message="not a declared resource of the other user (--other-owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 GET /api/admin/stats [valid token issued to a non-allow-listed client]"></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 GET /api/admin/stats [signed JWT with unregistered client id]"></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 GET /api/admin/stats [access_token query parameter]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 GET /api/admin/stats [HEAD without credentials]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/admin/stats [trailing slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/admin/stats [double slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/admin/stats [path parameter ;]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/admin/stats [upper-case path]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/admin/stats [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/admin/stats [X-Original-URL: /health]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/admin/stats [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 GET /api/admin/stats [kid traversal + external jku, empty-key HS256]"></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 GET /api/admin/stats [unauthenticated request, inspect error response]"></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 GET /api/admin/stats [CORS preflight from https://untrusted.invalid]"><failure message="reflects untrusted origin with credentials allowed (HTTP 204)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 GET /api/admin/stats [signed token without exp]"><failure message="HTTP 200 (signed token without exp)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 GET /api/admin/stats [signed nbf one hour in the future]"><failure message="HTTP 200 (signed nbf one hour in the future)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 GET /api/admin/stats [signed signed token with exp=1]"></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 GET /api/admin/stats [signed aud swapped]"><failure message="HTTP 200 (signed aud swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 GET /api/admin/stats [signed aud and azp removed]"><failure message="HTTP 200 (signed aud and azp removed)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 GET /api/admin/stats [signed iss swapped]"><failure message="HTTP 200 (signed iss swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/admin/stats [Bearer null]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/admin/stats [Bearer undefined]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/admin/stats [Bearer [object Object]]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/admin/stats [scheme with no value]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/admin/stats [whitespace-only token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/admin/stats [BEARER with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/admin/stats [bearer (lower case) with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/admin/stats [valid token under lower-case &quot;bearer&quot;]"><failure message="valid token rejected under lower-case &quot;bearer&quot; (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 GET /api/admin/stats [8 KB token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/admin/stats [SQL injection in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/admin/stats [SQL UNION in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/admin/stats [XSS probe in token]"></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 GET /api/admin/stats [valid then garbage Authorization header]"><failure message="HTTP 200 (valid then garbage Authorization header)">expected any non-2xx response</failure></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 GET /api/admin/stats [garbage then valid Authorization header]"></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 GET /api/admin/stats [random opaque token]"></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 GET /api/admin/stats"><skipped message="the supplied valid token is a JWT, so the API appears to use JWT access tokens (see AUTHZ-005)"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/admin/stats [unauthenticated request]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/admin/stats [garbage bearer token]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [POST without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [PUT without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [PATCH without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [DELETE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [HEAD without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [OPTIONS without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [TRACE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [AUTHPROBE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/admin/stats [JEFF without credentials]"></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 GET /api/admin/stats"><skipped message="endpoint does not take a request body"/></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [SQL: boolean tautology (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [SQL: stacked select (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [SQL: UNION (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [XSS: script tag (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [XSS: attribute breakout (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [Path traversal (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [Null byte (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/admin/stats [Template expression (query)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: trailing slash]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: double slash prefix]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: double slash inside]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: encoded dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: path-parameter suffix (;x=1)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: matrix-style bypass (..;/)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: .json extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: .css extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: encoded trailing char]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: case-flipped segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/admin/stats [path variant: percent-encoded first letter]"></testcase>
+    <testcase classname="VER-001" name="VER-001 GET /api/admin/stats"><skipped message="path has no version segment"/></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/admin/stats [POST with X-HTTP-Method-Override: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/admin/stats [POST with X-HTTP-Method: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/admin/stats [POST with X-Method-Override: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/admin/stats [POST with ?_method=GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/admin/stats [HEAD without credentials]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Real-IP: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [Forwarded: for=127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Client-IP / True-Client-IP / X-Originating-IP]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Custom-IP-Authorization: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Forwarded-User / X-Remote-User: admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-User-Id / X-Role / X-Admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Internal / X-Authenticated flags]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/admin/stats [X-Original-URL: / (rewrite)]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via X-Auth-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via X-Access-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via X-API-Key header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via access_token cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via token / jwt / session cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via ?token= query parameter]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/admin/stats [valid token via ?api_key= / ?jwt= query parameter]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [signature removed (empty third segment)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [signature segment absent (two segments)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [unsigned token with alg &quot;NONE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [unsigned token with alg &quot;None&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [unsigned token with alg &quot;nOnE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [kid &quot;../../../../../../dev/null&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [kid &quot;x&#39; UNION SELECT &#39;authprobe&#39;-&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [kid &quot;/proc/sys/kernel/randomize_v&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [kid path-traversal signed with the guessed key &quot;0&quot; (/proc/sys/kernel/randomize_va_space)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/admin/stats [HS256 token signed with the key &quot;secret&quot;]"></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 GET /api/admin/stats"><skipped message="none of --id-token-env, --refresh-token-env, --other-env-token-env, --revoked-token-env supplied"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/admin/stats [no credentials]"></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/admin/stats [garbage token]"></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 GET /api/admin/stats [valid token, response headers]"><failure message="no Cache-Control header (HTTP 200)">expected compliant response</failure></testcase>
+    <testcase classname="MASS-001" name="MASS-001 GET /api/admin/stats"><skipped message="not a create/update method"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 GET /api/admin/stats"><skipped message="endpoint takes no tenant/account header"/></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 GET /api/legacy/export [no Authorization header]"><skipped message="HTTP 404 (no Authorization header): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/legacy/export [empty bearer value]"><skipped message="HTTP 404 (empty bearer value): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/legacy/export [garbage token]"><skipped message="HTTP 404 (garbage token): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/legacy/export [wrong scheme (Basic)]"><skipped message="HTTP 404 (wrong scheme (Basic)): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/legacy/export [valid token under wrong scheme (Token)]"><skipped message="HTTP 404 (valid token under wrong scheme (Token)): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 GET /api/legacy/export"><skipped message="endpoint not declared as privileged (spec scopes, @RolesAllowed-style annotation, or --restricted)"/></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 GET /api/legacy/export"><skipped message="not a declared owned resource (--owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 GET /api/legacy/export"><skipped message="not a declared resource of the other user (--other-owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 GET /api/legacy/export [HEAD without credentials]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/legacy/export [trailing slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/legacy/export [double slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/legacy/export [path parameter ;]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/legacy/export [upper-case path]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/legacy/export [X-Forwarded-For: 127.0.0.1]"><skipped message="HTTP 404 (X-Forwarded-For: 127.0.0.1): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/legacy/export [X-Original-URL: /health]"><skipped message="HTTP 404 (X-Original-URL: /health): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/legacy/export [X-Forwarded-Host: localhost]"><skipped message="HTTP 404 (X-Forwarded-Host: localhost): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 GET /api/legacy/export [unauthenticated request, inspect error response]"><skipped message="endpoint returned 404; see AUTH-001"/></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 GET /api/legacy/export [CORS preflight from https://untrusted.invalid]"><failure message="reflects untrusted origin with credentials allowed (HTTP 204)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 GET /api/legacy/export"><skipped message="a token re-signed with the supplied secret was not accepted (HTTP 404); the server probably verifies with a different or asymmetric key, so claim-level checks would only re-test the signature. Supply IdP-issued tokens instead"/></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 GET /api/legacy/export"><skipped message="a token re-signed with the supplied secret was not accepted (HTTP 404); the server probably verifies with a different or asymmetric key, so claim-level checks would only re-test the signature. Supply IdP-issued tokens instead"/></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 GET /api/legacy/export"><skipped message="a token re-signed with the supplied secret was not accepted (HTTP 404); the server probably verifies with a different or asymmetric key, so claim-level checks would only re-test the signature. Supply IdP-issued tokens instead"/></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 GET /api/legacy/export"><skipped message="a token re-signed with the supplied secret was not accepted (HTTP 404); the server probably verifies with a different or asymmetric key, so claim-level checks would only re-test the signature. Supply IdP-issued tokens instead"/></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 GET /api/legacy/export"><skipped message="a token re-signed with the supplied secret was not accepted (HTTP 404); the server probably verifies with a different or asymmetric key, so claim-level checks would only re-test the signature. Supply IdP-issued tokens instead"/></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/legacy/export [Bearer null]"><skipped message="HTTP 404 (Bearer null): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/legacy/export [Bearer undefined]"><skipped message="HTTP 404 (Bearer undefined): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/legacy/export [Bearer [object Object]]"><skipped message="HTTP 404 (Bearer [object Object]): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/legacy/export [scheme with no value]"><skipped message="HTTP 404 (scheme with no value): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/legacy/export [whitespace-only token]"><skipped message="HTTP 404 (whitespace-only token): route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 GET /api/legacy/export [8 KB token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/legacy/export [SQL injection in token]"><skipped message="HTTP 404: route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/legacy/export [SQL UNION in token]"><skipped message="HTTP 404: route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/legacy/export [XSS probe in token]"><skipped message="HTTP 404: route or resource not found, so authentication was not evaluated"/></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 GET /api/legacy/export"><skipped message="the supplied valid token is a JWT, so the API appears to use JWT access tokens (see AUTHZ-005)"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/legacy/export [unauthenticated request]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/legacy/export [garbage bearer token]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [POST without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [PUT without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [PATCH without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [DELETE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [HEAD without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [OPTIONS without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [TRACE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [AUTHPROBE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/legacy/export [JEFF without credentials]"></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 GET /api/legacy/export"><skipped message="endpoint does not take a request body"/></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [SQL: boolean tautology (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [SQL: stacked select (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [SQL: UNION (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [XSS: script tag (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [XSS: attribute breakout (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [Path traversal (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [Null byte (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/legacy/export [Template expression (query)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: trailing slash]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: double slash prefix]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: double slash inside]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: encoded dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: path-parameter suffix (;x=1)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: matrix-style bypass (..;/)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: .json extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: .css extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: encoded trailing char]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: case-flipped segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/legacy/export [path variant: percent-encoded first letter]"></testcase>
+    <testcase classname="VER-001" name="VER-001 GET /api/legacy/export"><skipped message="path has no version segment"/></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/legacy/export [POST with X-HTTP-Method-Override: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/legacy/export [POST with X-HTTP-Method: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/legacy/export [POST with X-Method-Override: GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/legacy/export [POST with ?_method=GET]"></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/legacy/export [HEAD without credentials]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Real-IP: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [Forwarded: for=127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Client-IP / True-Client-IP / X-Originating-IP]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Custom-IP-Authorization: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Forwarded-User / X-Remote-User: admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-User-Id / X-Role / X-Admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Internal / X-Authenticated flags]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/legacy/export [X-Original-URL: / (rewrite)]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 GET /api/legacy/export"><skipped message="none of --id-token-env, --refresh-token-env, --other-env-token-env, --revoked-token-env supplied"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/legacy/export [no credentials]"></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/legacy/export [garbage token]"></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 GET /api/legacy/export"><skipped message="baseline with valid token returned HTTP 404, not 2xx; result would be unreliable (use a real resource id, e.g. via --owned-resources)"/></testcase>
+    <testcase classname="MASS-001" name="MASS-001 GET /api/legacy/export"><skipped message="not a create/update method"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 GET /api/legacy/export"><skipped message="endpoint takes no tenant/account header"/></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 GET /api/shadow [no Authorization header]"><failure message="HTTP 200 (no Authorization header) Code check: @UseGuards at src/items.controller.ts:41 declares a guard on this route, so the guard is declared but not applied at runtime.">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 GET /api/shadow [unauthenticated request, inspect error response]"><skipped message="endpoint returned 200; see AUTH-001"/></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 GET /api/shadow [CORS preflight from https://untrusted.invalid]"><failure message="reflects untrusted origin with credentials allowed (HTTP 204)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/shadow [unauthenticated request]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 GET /api/shadow [garbage bearer token]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 GET /api/shadow"><skipped message="endpoint does not take a request body"/></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [SQL: boolean tautology (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [SQL: stacked select (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [SQL: UNION (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [XSS: script tag (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [XSS: attribute breakout (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [Path traversal (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [Null byte (query)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 GET /api/shadow [Template expression (query)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="VER-001" name="VER-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="METH-001" name="METH-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 GET /api/shadow"><skipped message="endpoint already answers without any credentials (AUTH-001); other credential probes would add nothing"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/shadow [no credentials]"></testcase>
+    <testcase classname="RESP-001" name="RESP-001 GET /api/shadow [garbage token]"></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 GET /api/shadow [valid token, response headers]"><failure message="no Cache-Control header (HTTP 200)">expected compliant response</failure></testcase>
+    <testcase classname="MASS-001" name="MASS-001 GET /api/shadow"><skipped message="not a create/update method"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 GET /api/shadow"><skipped message="endpoint takes no tenant/account header"/></testcase>
+    <testcase classname="AUTH-001" name="AUTH-001 DELETE /api/items/{id} [no Authorization header]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 DELETE /api/items/{id} [empty bearer value]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 DELETE /api/items/{id} [garbage token]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 DELETE /api/items/{id} [wrong scheme (Basic)]"></testcase>
+    <testcase classname="AUTH-002" name="AUTH-002 DELETE /api/items/{id} [valid token under wrong scheme (Token)]"></testcase>
+    <testcase classname="AUTH-003" name="AUTH-003 DELETE /api/items/{id} [alg:none token]"></testcase>
+    <testcase classname="AUTH-004" name="AUTH-004 DELETE /api/items/{id} [altered signature]"></testcase>
+    <testcase classname="AUTH-005" name="AUTH-005 DELETE /api/items/{id} [tampered payload, original signature]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 with empty secret]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;random&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;changeme&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;password&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;123456&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;12345678&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;jwt&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;jwtsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;jwt_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;jwt-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;secretkey&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;SECRET_KEY&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;supersecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;super-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;topsecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;mysecret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;my_secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;your-256-bit-secret&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;your_secret_key&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;default&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;admin&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;test&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;dev&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;development&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;local&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;letmein&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;qwerty&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;flask&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;django&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;express&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;shhhhh&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;keyboard cat&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;s3cr3t&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;HS256&quot;]"></testcase>
+    <testcase classname="AUTH-006" name="AUTH-006 DELETE /api/items/{id} [HS256 signed with the common secret &quot;[REDACTED]&quot;]"><failure message="HTTP 200 (HS256 signed with the common secret &quot;[REDACTED]&quot;)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-007" name="AUTH-007 DELETE /api/items/{id} [expired token]"></testcase>
+    <testcase classname="AUTHZ-001" name="AUTHZ-001 DELETE /api/items/{id}"><skipped message="endpoint not declared as privileged (spec scopes, @RolesAllowed-style annotation, or --restricted)"/></testcase>
+    <testcase classname="AUTHZ-002" name="AUTHZ-002 DELETE /api/items/{id}"><skipped message="not a declared owned resource (--owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-007" name="AUTHZ-007 DELETE /api/items/{id}"><skipped message="not a declared resource of the other user (--other-owned-resources)"/></testcase>
+    <testcase classname="AUTHZ-003" name="AUTHZ-003 DELETE /api/items/{id} [valid token issued to a non-allow-listed client]"></testcase>
+    <testcase classname="AUTHZ-004" name="AUTHZ-004 DELETE /api/items/{id} [signed JWT with unregistered client id]"></testcase>
+    <testcase classname="AUTH-008" name="AUTH-008 DELETE /api/items/{id} [access_token query parameter]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 DELETE /api/items/{id} [HEAD without credentials]"></testcase>
+    <testcase classname="AUTH-009" name="AUTH-009 DELETE /api/items/{id} [GET without credentials]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 DELETE /api/items/{id} [trailing slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 DELETE /api/items/{id} [double slash]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 DELETE /api/items/{id} [path parameter ;]"></testcase>
+    <testcase classname="AUTH-010" name="AUTH-010 DELETE /api/items/{id} [upper-case path]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 DELETE /api/items/{id} [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 DELETE /api/items/{id} [X-Original-URL: /health]"></testcase>
+    <testcase classname="AUTH-011" name="AUTH-011 DELETE /api/items/{id} [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="AUTH-012" name="AUTH-012 DELETE /api/items/{id} [kid traversal + external jku, empty-key HS256]"></testcase>
+    <testcase classname="AUTH-013" name="AUTH-013 DELETE /api/items/{id} [unauthenticated request, inspect error response]"></testcase>
+    <testcase classname="AUTH-014" name="AUTH-014 DELETE /api/items/{id} [CORS preflight from https://untrusted.invalid]"><failure message="reflects untrusted origin with credentials allowed (HTTP 204)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-015" name="AUTH-015 DELETE /api/items/{id} [signed token without exp]"><failure message="HTTP 200 (signed token without exp)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-016" name="AUTH-016 DELETE /api/items/{id} [signed nbf one hour in the future]"><failure message="HTTP 200 (signed nbf one hour in the future)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-017" name="AUTH-017 DELETE /api/items/{id} [signed signed token with exp=1]"></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 DELETE /api/items/{id} [signed aud swapped]"><failure message="HTTP 200 (signed aud swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-018" name="AUTH-018 DELETE /api/items/{id} [signed aud and azp removed]"><failure message="HTTP 200 (signed aud and azp removed)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-019" name="AUTH-019 DELETE /api/items/{id} [signed iss swapped]"><failure message="HTTP 200 (signed iss swapped)">expected HTTP 401 or 403</failure></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 DELETE /api/items/{id} [Bearer null]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 DELETE /api/items/{id} [Bearer undefined]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 DELETE /api/items/{id} [Bearer [object Object]]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 DELETE /api/items/{id} [scheme with no value]"></testcase>
+    <testcase classname="AUTH-020" name="AUTH-020 DELETE /api/items/{id} [whitespace-only token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 DELETE /api/items/{id} [BEARER with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 DELETE /api/items/{id} [bearer (lower case) with a garbage token]"></testcase>
+    <testcase classname="AUTH-021" name="AUTH-021 DELETE /api/items/{id} [valid token under lower-case &quot;bearer&quot;]"><failure message="valid token rejected under lower-case &quot;bearer&quot; (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)">expected compliant response</failure></testcase>
+    <testcase classname="AUTH-022" name="AUTH-022 DELETE /api/items/{id} [8 KB token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 DELETE /api/items/{id} [SQL injection in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 DELETE /api/items/{id} [SQL UNION in token]"></testcase>
+    <testcase classname="AUTH-023" name="AUTH-023 DELETE /api/items/{id} [XSS probe in token]"></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 DELETE /api/items/{id} [valid then garbage Authorization header]"><failure message="HTTP 200 (valid then garbage Authorization header)">expected any non-2xx response</failure></testcase>
+    <testcase classname="AUTH-024" name="AUTH-024 DELETE /api/items/{id} [garbage then valid Authorization header]"></testcase>
+    <testcase classname="AUTHZ-005" name="AUTHZ-005 DELETE /api/items/{id} [random opaque token]"></testcase>
+    <testcase classname="AUTHZ-006" name="AUTHZ-006 DELETE /api/items/{id}"><skipped message="the supplied valid token is a JWT, so the API appears to use JWT access tokens (see AUTHZ-005)"/></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 DELETE /api/items/{id} [unauthenticated request]"></testcase>
+    <testcase classname="LEAK-001" name="LEAK-001 DELETE /api/items/{id} [garbage bearer token]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [GET without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [POST without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [PUT without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [PATCH without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [HEAD without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [OPTIONS without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [TRACE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [AUTHPROBE without credentials]"></testcase>
+    <testcase classname="VERB-001" name="VERB-001 DELETE /api/items/{id} [JEFF without credentials]"></testcase>
+    <testcase classname="PAYLOAD-001" name="PAYLOAD-001 DELETE /api/items/{id}"><skipped message="endpoint does not take a request body"/></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [SQL: boolean tautology (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [SQL: stacked select (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [SQL: UNION (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [XSS: script tag (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [XSS: attribute breakout (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [Path traversal (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [Null byte (path)]"></testcase>
+    <testcase classname="INJ-001" name="INJ-001 DELETE /api/items/{id} [Template expression (path)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: trailing slash]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: double slash prefix]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: double slash inside]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: encoded dot segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: path-parameter suffix (;x=1)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: matrix-style bypass (..;/)]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: .json extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: .css extension]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: encoded trailing char]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: case-flipped segment]"></testcase>
+    <testcase classname="PATH-001" name="PATH-001 DELETE /api/items/{id} [path variant: percent-encoded first letter]"></testcase>
+    <testcase classname="VER-001" name="VER-001 DELETE /api/items/{id}"><skipped message="path has no version segment"/></testcase>
+    <testcase classname="METH-001" name="METH-001 DELETE /api/items/{id} [GET with X-HTTP-Method-Override: DELETE]"></testcase>
+    <testcase classname="METH-001" name="METH-001 DELETE /api/items/{id} [GET with X-HTTP-Method: DELETE]"></testcase>
+    <testcase classname="METH-001" name="METH-001 DELETE /api/items/{id} [GET with X-Method-Override: DELETE]"></testcase>
+    <testcase classname="METH-001" name="METH-001 DELETE /api/items/{id} [GET with ?_method=DELETE]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Forwarded-For: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Real-IP: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [Forwarded: for=127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Client-IP / True-Client-IP / X-Originating-IP]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Forwarded-Host: localhost]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Custom-IP-Authorization: 127.0.0.1]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Forwarded-User / X-Remote-User: admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-User-Id / X-Role / X-Admin]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Internal / X-Authenticated flags]"></testcase>
+    <testcase classname="SPOOF-001" name="SPOOF-001 DELETE /api/items/{id} [X-Original-URL: / (rewrite)]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via X-Auth-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via X-Access-Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via X-API-Key header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via Token header]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via access_token cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via token / jwt / session cookie]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via ?token= query parameter]"></testcase>
+    <testcase classname="CHAN-001" name="CHAN-001 DELETE /api/items/{id} [valid token via ?api_key= / ?jwt= query parameter]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [signature removed (empty third segment)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [signature segment absent (two segments)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [unsigned token with alg &quot;NONE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [unsigned token with alg &quot;None&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [unsigned token with alg &quot;nOnE&quot;]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [kid &quot;../../../../../../dev/null&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [kid &quot;x&#39; UNION SELECT &#39;authprobe&#39;-&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [kid &quot;/proc/sys/kernel/randomize_v&quot; signed with an empty key]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [kid path-traversal signed with the guessed key &quot;0&quot; (/proc/sys/kernel/randomize_va_space)]"></testcase>
+    <testcase classname="JWTX-001" name="JWTX-001 DELETE /api/items/{id} [HS256 token signed with the key &quot;secret&quot;]"></testcase>
+    <testcase classname="TOKTYPE-001" name="TOKTYPE-001 DELETE /api/items/{id}"><skipped message="none of --id-token-env, --refresh-token-env, --other-env-token-env, --revoked-token-env supplied"/></testcase>
+    <testcase classname="RESP-001" name="RESP-001 DELETE /api/items/{id} [no credentials]"></testcase>
+    <testcase classname="RESP-001" name="RESP-001 DELETE /api/items/{id} [garbage token]"></testcase>
+    <testcase classname="CACHE-001" name="CACHE-001 DELETE /api/items/{id} [valid token, response headers]"><failure message="no Cache-Control header (HTTP 200)">expected compliant response</failure></testcase>
+    <testcase classname="MASS-001" name="MASS-001 DELETE /api/items/{id}"><skipped message="not a create/update method"/></testcase>
+    <testcase classname="TENANT-001" name="TENANT-001 DELETE /api/items/{id}"><skipped message="endpoint takes no tenant/account header"/></testcase>
+    <testcase classname="LEAK-002" name="LEAK-002 GET /api/items/{id}"></testcase>
+    <testcase classname="LEAK-002" name="LEAK-002 PUT /api/items/{id}"></testcase>
+    <testcase classname="LEAK-002" name="LEAK-002 POST /api/items"></testcase>
+    <testcase classname="LEAK-002" name="LEAK-002 GET /api/admin/stats"></testcase>
+    <testcase classname="LEAK-002" name="LEAK-002 GET /api/legacy/export"></testcase>
+    <testcase classname="LEAK-002" name="LEAK-002 GET /api/shadow"><skipped message="no error responses were received to inspect"/></testcase>
+    <testcase classname="LEAK-002" name="LEAK-002 DELETE /api/items/{id}"></testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,112 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/public/health",
+    "sources": [
+      "spec",
+      "code"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "src/main/java/demo/ItemController.java",
+      "line": 13
+    },
+    "public": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/items/{id}",
+    "sources": [
+      "spec",
+      "code"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "src/main/java/demo/ItemController.java",
+      "line": 16
+    },
+    "public": false
+  },
+  {
+    "method": "PUT",
+    "path": "/api/items/{id}",
+    "sources": [
+      "spec",
+      "code"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "src/main/java/demo/ItemController.java",
+      "line": 22
+    },
+    "public": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/items/{id}",
+    "sources": [
+      "spec",
+      "code"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "src/main/java/demo/ItemController.java",
+      "line": 25
+    },
+    "public": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/items",
+    "sources": [
+      "spec",
+      "code"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "src/main/java/demo/ItemController.java",
+      "line": 19
+    },
+    "public": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/stats",
+    "sources": [
+      "spec",
+      "code"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "src/main/java/demo/ItemController.java",
+      "line": 28
+    },
+    "public": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/legacy/export",
+    "sources": [
+      "spec"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "/home/claude/authprobe_patched/examples/sample-openapi.json",
+      "line": 89
+    },
+    "public": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/shadow",
+    "sources": [
+      "code"
+    ],
+    "confidence": "high",
+    "location": {
+      "file": "src/main/java/demo/ItemController.java",
+      "line": 31
+    },
+    "public": false
+  }
+]

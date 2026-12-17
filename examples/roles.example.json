@@ -1,0 +1,7 @@
+{
+  "roles": {
+    "admin":     { "tokenEnv": "APP_ADMIN_TOKEN",   "allow": ["*"] },
+    "staff":     { "tokenEnv": "APP_STAFF_TOKEN",   "allow": ["/api/*"], "deny": ["/api/admin/*"] },
+    "customer":  { "tokenEnv": "APP_CUSTOMER_TOKEN", "allow": ["GET /api/me", "/api/orders", "/api/orders/{id}"] }
+  }
+}

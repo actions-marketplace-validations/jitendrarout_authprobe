@@ -1,0 +1,3211 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "authprobe",
+          "version": "0.12.0",
+          "informationUri": "https://github.com/OWNER/authprobe",
+          "rules": [
+            {
+              "id": "AUTH-001",
+              "name": "Missing credentials rejected",
+              "shortDescription": {
+                "text": "Missing credentials rejected"
+              },
+              "fullDescription": {
+                "text": "A protected endpoint must return 401 (or 403) when no Authorization header is sent."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTH-002",
+              "name": "Malformed credentials rejected",
+              "shortDescription": {
+                "text": "Malformed credentials rejected"
+              },
+              "fullDescription": {
+                "text": "Empty bearer value, non-JWT garbage and the wrong auth scheme must all be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-287",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-003",
+              "name": "Unsigned token (alg:none) rejected",
+              "shortDescription": {
+                "text": "Unsigned token (alg:none) rejected"
+              },
+              "fullDescription": {
+                "text": "A JWT with alg \"none\" and no signature must never be accepted."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-347",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTH-004",
+              "name": "Invalid signature rejected",
+              "shortDescription": {
+                "text": "Invalid signature rejected"
+              },
+              "fullDescription": {
+                "text": "A token whose signature has been altered must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-347",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTH-005",
+              "name": "Modified claims rejected",
+              "shortDescription": {
+                "text": "Modified claims rejected"
+              },
+              "fullDescription": {
+                "text": "A token whose payload was edited (e.g. elevated scope/role) while keeping the old signature must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-347",
+                  "CWE-345",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTH-006",
+              "name": "Weak-key HMAC forgery rejected",
+              "shortDescription": {
+                "text": "Weak-key HMAC forgery rejected"
+              },
+              "fullDescription": {
+                "text": "A token re-signed with HS256 and an empty key must be rejected (guards against algorithm/key confusion)."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-327",
+                  "CWE-347",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-007",
+              "name": "Expired token rejected",
+              "shortDescription": {
+                "text": "Expired token rejected"
+              },
+              "fullDescription": {
+                "text": "A genuinely expired token issued by the real authority must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-613",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTHZ-001",
+              "name": "Insufficient privilege returns 403",
+              "shortDescription": {
+                "text": "Insufficient privilege returns 403"
+              },
+              "fullDescription": {
+                "text": "A valid token that lacks the required role/scope must be refused (403), not served."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-862",
+                  "CWE-863",
+                  "API5:2023 Broken Function Level Authorization"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTHZ-002",
+              "name": "Object-level access control (BOLA/IDOR)",
+              "shortDescription": {
+                "text": "Object-level access control (BOLA/IDOR)"
+              },
+              "fullDescription": {
+                "text": "A valid token belonging to a different user or tenant must not be able to read or act on another user's resource."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-639",
+                  "CWE-284",
+                  "API1:2023 Broken Object Level Authorization"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTHZ-007",
+              "name": "Object-level access control, reverse direction (BOLA/IDOR)",
+              "shortDescription": {
+                "text": "Object-level access control, reverse direction (BOLA/IDOR)"
+              },
+              "fullDescription": {
+                "text": "The primary user's valid token must not be able to read or act on a resource that belongs to the other test user. Together with AUTHZ-002 this proves isolation in both directions, which catches checks that only protect one of the two accounts."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-639",
+                  "CWE-284",
+                  "API1:2023 Broken Object Level Authorization"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTHZ-003",
+              "name": "Non-allow-listed application rejected",
+              "shortDescription": {
+                "text": "Non-allow-listed application rejected"
+              },
+              "fullDescription": {
+                "text": "A genuinely issued, valid token for an application that is not on the API's allowed-client list must be refused (401/403)."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-862",
+                  "CWE-285",
+                  "API5:2023 Broken Function Level Authorization"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTHZ-004",
+              "name": "JWT for an unregistered application rejected",
+              "shortDescription": {
+                "text": "JWT for an unregistered application rejected"
+              },
+              "fullDescription": {
+                "text": "A correctly signed JWT whose client identity (azp/client_id) is not a registered application must be refused. Requires the signing secret, so use it on local/dev/test environments."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-862",
+                  "CWE-345",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "AUTH-008",
+              "name": "Token in URL query not accepted",
+              "shortDescription": {
+                "text": "Token in URL query not accepted"
+              },
+              "fullDescription": {
+                "text": "Bearer tokens in the URL leak via logs and referrers; the API should not accept them as the only credential."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750#section-2.3",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-598",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "AUTH-009",
+              "name": "Alternate HTTP methods do not bypass auth",
+              "shortDescription": {
+                "text": "Alternate HTTP methods do not bypass auth"
+              },
+              "fullDescription": {
+                "text": "An unauthenticated HEAD (or GET, when the documented method differs) must not return the protected resource."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-285",
+                  "CWE-650",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-010",
+              "name": "Path variants do not bypass auth",
+              "shortDescription": {
+                "text": "Path variants do not bypass auth"
+              },
+              "fullDescription": {
+                "text": "Trailing slash, double slash, semicolon and case variants of a protected path must stay protected."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-288",
+                  "CWE-436",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-011",
+              "name": "Spoofable proxy headers do not bypass auth",
+              "shortDescription": {
+                "text": "Spoofable proxy headers do not bypass auth"
+              },
+              "fullDescription": {
+                "text": "Client-controlled headers such as X-Forwarded-For or X-Original-URL must not grant access."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-290",
+                  "CWE-348",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-012",
+              "name": "Untrusted key references (kid/jku) rejected",
+              "shortDescription": {
+                "text": "Untrusted key references (kid/jku) rejected"
+              },
+              "fullDescription": {
+                "text": "A token whose header points at an attacker-controlled key source (path-traversing kid, external jku) and is signed with a known key must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-345",
+                  "CWE-22",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-013",
+              "name": "Authentication failures are well-formed and non-leaky",
+              "shortDescription": {
+                "text": "Authentication failures are well-formed and non-leaky"
+              },
+              "fullDescription": {
+                "text": "A 401 should carry a WWW-Authenticate challenge (RFC 9110) and error bodies must not expose stack traces or internal paths."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750#section-3",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-209",
+                  "CWE-200",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "AUTH-014",
+              "name": "CORS does not trust arbitrary origins with credentials",
+              "shortDescription": {
+                "text": "CORS does not trust arbitrary origins with credentials"
+              },
+              "fullDescription": {
+                "text": "A preflight from an untrusted origin must not be answered with that origin (or *) together with Access-Control-Allow-Credentials: true."
+              },
+              "helpUri": "https://developer.mozilla.org/docs/Web/HTTP/CORS",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-942",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "AUTH-015",
+              "name": "Token without exp rejected",
+              "shortDescription": {
+                "text": "Token without exp rejected"
+              },
+              "fullDescription": {
+                "text": "A correctly signed token with no exp claim must not be accepted as valid forever."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-613",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "AUTH-016",
+              "name": "Not-yet-valid token (nbf in the future) rejected",
+              "shortDescription": {
+                "text": "Not-yet-valid token (nbf in the future) rejected"
+              },
+              "fullDescription": {
+                "text": "A correctly signed token whose nbf is in the future must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-613",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "AUTH-017",
+              "name": "Expired signed token rejected",
+              "shortDescription": {
+                "text": "Expired signed token rejected"
+              },
+              "fullDescription": {
+                "text": "A correctly signed token with exp and nbf set to 1 (iat removed) must be rejected: this reaches the expiry check, which an altered-signature token never does."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-613",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-018",
+              "name": "Wrong audience rejected",
+              "shortDescription": {
+                "text": "Wrong audience rejected"
+              },
+              "fullDescription": {
+                "text": "A correctly signed token for a different audience (aud swapped; also aud and azp removed) must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-345",
+                  "CWE-863",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-019",
+              "name": "Wrong issuer rejected",
+              "shortDescription": {
+                "text": "Wrong issuer rejected"
+              },
+              "fullDescription": {
+                "text": "A correctly signed token from a different issuer must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-345",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-020",
+              "name": "Malformed bearer values rejected",
+              "shortDescription": {
+                "text": "Malformed bearer values rejected"
+              },
+              "fullDescription": {
+                "text": "Values produced by common client bugs (\"null\", \"undefined\", \"[object Object]\", a bare scheme, whitespace only) must be rejected, never treated as an anonymous-but-allowed caller."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-287",
+                  "CWE-20",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-021",
+              "name": "Authentication scheme is case-insensitive and strict",
+              "shortDescription": {
+                "text": "Authentication scheme is case-insensitive and strict"
+              },
+              "fullDescription": {
+                "text": "RFC 9110 makes the scheme case-insensitive: a valid token under \"bearer\" should work, while a bad token under any casing must not."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-287",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "AUTH-022",
+              "name": "Oversized token rejected",
+              "shortDescription": {
+                "text": "Oversized token rejected"
+              },
+              "fullDescription": {
+                "text": "An 8 KB token must be rejected without truncation, overflow or acceptance."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-120",
+                  "CWE-770",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "AUTH-023",
+              "name": "Injection payloads in the token are handled safely",
+              "shortDescription": {
+                "text": "Injection payloads in the token are handled safely"
+              },
+              "fullDescription": {
+                "text": "SQL and script payloads in the bearer value must be rejected cleanly: no 2xx, no server error, no database error text, no reflected markup."
+              },
+              "helpUri": "https://owasp.org/www-community/attacks/SQL_Injection",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-89",
+                  "CWE-79",
+                  "CWE-209",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTH-024",
+              "name": "Duplicate Authorization headers not accepted",
+              "shortDescription": {
+                "text": "Duplicate Authorization headers not accepted"
+              },
+              "fullDescription": {
+                "text": "Two Authorization headers (or, in cookie mode, two cookies of the session cookie name; one valid, one garbage, in both orders) are ambiguous; a layer that honours the valid one while another layer saw the bad one is a bypass."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc9110#name-authorization",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-444",
+                  "CWE-287",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "AUTHZ-005",
+              "name": "Opaque (OAuth) token where a JWT is expected rejected",
+              "shortDescription": {
+                "text": "Opaque (OAuth) token where a JWT is expected rejected"
+              },
+              "fullDescription": {
+                "text": "When the API takes JWT access tokens, an opaque token (random, or a real one from a non-allow-listed client) must be refused."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-287",
+                  "CWE-345",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "AUTHZ-006",
+              "name": "JWT where an opaque (OAuth) token is expected rejected",
+              "shortDescription": {
+                "text": "JWT where an opaque (OAuth) token is expected rejected"
+              },
+              "fullDescription": {
+                "text": "When the API takes opaque access tokens, a JWT (self-signed, or a real one for a non-allow-listed client) must be refused."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-287",
+                  "CWE-345",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "HDR-001",
+              "name": "Security headers present",
+              "shortDescription": {
+                "text": "Security headers present"
+              },
+              "fullDescription": {
+                "text": "Responses should carry X-Content-Type-Options: nosniff, a clickjacking control (X-Frame-Options or CSP frame-ancestors), a Content-Security-Policy, and (over HTTPS) Strict-Transport-Security. Checked once per run."
+              },
+              "helpUri": "https://owasp.org/www-project-secure-headers/",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-693",
+                  "CWE-1021",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "LEAK-001",
+              "name": "Error responses do not leak internals",
+              "shortDescription": {
+                "text": "Error responses do not leak internals"
+              },
+              "fullDescription": {
+                "text": "Error responses must not expose stack traces, SQL fragments, file-system paths, server or framework versions, or personal data such as SSN-formatted values."
+              },
+              "helpUri": "https://owasp.org/www-community/Improper_Error_Handling",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-209",
+                  "CWE-200",
+                  "CWE-497",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "LEAK-002",
+              "name": "No sensitive details in any error response",
+              "shortDescription": {
+                "text": "No sensitive details in any error response"
+              },
+              "fullDescription": {
+                "text": "Every error response received during the run (all scenarios, not only dedicated probes) is scanned for internal package and class names, database tables, columns, constraints and SQL, stack traces, file paths, internal hosts, cloud resource ids, connection strings, secrets and personal data. Secrets are masked in the report."
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-209",
+                  "CWE-200",
+                  "CWE-497",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "VERB-001",
+              "name": "Unusual HTTP verbs do not bypass authentication",
+              "shortDescription": {
+                "text": "Unusual HTTP verbs do not bypass authentication"
+              },
+              "fullDescription": {
+                "text": "The eight standard verbs plus two arbitrary ones are sent without credentials to every endpoint; none may succeed (OPTIONS is allowed to answer, TRACE must be off). Mutating verbs are sent only with --include-mutating."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-650",
+                  "CWE-285",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "CORS-001",
+              "name": "CORS does not reflect arbitrary or null origins",
+              "shortDescription": {
+                "text": "CORS does not reflect arbitrary or null origins"
+              },
+              "fullDescription": {
+                "text": "Requests carrying an arbitrary origin and the null origin must not be echoed back in Access-Control-Allow-Origin, and never together with credentials. Checked once per run."
+              },
+              "helpUri": "https://developer.mozilla.org/docs/Web/HTTP/CORS",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-942",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "PAYLOAD-001",
+              "name": "Very large request bodies are refused",
+              "shortDescription": {
+                "text": "Very large request bodies are refused"
+              },
+              "fullDescription": {
+                "text": "A request body of --payload-size bytes (default 10 MB) is sent to every body-carrying endpoint; the API should answer 413 or 400, not accept it or fail with a 5xx. Needs --include-mutating."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-770",
+                  "CWE-400",
+                  "API4:2023 Unrestricted Resource Consumption"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "INJ-001",
+              "name": "Injection payloads are handled safely",
+              "shortDescription": {
+                "text": "Injection payloads are handled safely"
+              },
+              "fullDescription": {
+                "text": "Eight non-destructive payloads (SQL x3, XSS x2, path traversal, null byte, template expression) go into the request body, path parameter or query string of every endpoint; the API must not error out, expose database or file content, reflect markup, or evaluate the template."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-89",
+                  "CWE-79",
+                  "CWE-22",
+                  "CWE-158",
+                  "CWE-1336",
+                  "API10:2023 Unsafe Consumption of APIs",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "PATH-001",
+              "name": "Path normalisation variants do not bypass authentication",
+              "shortDescription": {
+                "text": "Path normalisation variants do not bypass authentication"
+              },
+              "fullDescription": {
+                "text": "The protected path is requested without credentials in the forms gateways and routers often normalise differently: trailing and double slashes, dot segments, encoded dots, ;param suffixes, ..;/ , file extensions, case changes and percent-encoded letters. None may be served."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-288",
+                  "CWE-436",
+                  "CWE-22",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "VER-001",
+              "name": "Older or alternate API versions are not unprotected",
+              "shortDescription": {
+                "text": "Older or alternate API versions are not unprotected"
+              },
+              "fullDescription": {
+                "text": "For versioned paths (/v2/...), other versions (v0, v1, v3, no version, /internal, /beta, /legacy) are requested without credentials; none may be served."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-1059",
+                  "CWE-306",
+                  "API9:2023 Improper Inventory Management"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "METH-001",
+              "name": "Method override and HEAD do not bypass authentication",
+              "shortDescription": {
+                "text": "Method override and HEAD do not bypass authentication"
+              },
+              "fullDescription": {
+                "text": "The endpoint is requested without credentials using a different verb plus X-HTTP-Method-Override, X-HTTP-Method, X-Method-Override and ?_method=, and (for GET) with HEAD. None may succeed."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc9110",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-650",
+                  "CWE-285",
+                  "API5:2023 Broken Function Level Authorization"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "SPOOF-001",
+              "name": "Client-controlled headers cannot grant access",
+              "shortDescription": {
+                "text": "Client-controlled headers cannot grant access"
+              },
+              "fullDescription": {
+                "text": "Requests without credentials carry headers a trusting service might believe: forwarded or client IP set to localhost, forwarded host, remote-user and role headers, internal and authenticated flags, and URL-rewrite headers. None may succeed."
+              },
+              "helpUri": "https://owasp.org/www-community/attacks/Spoofing",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-290",
+                  "CWE-348",
+                  "CWE-807",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "CHAN-001",
+              "name": "Tokens are accepted only in the Authorization header",
+              "shortDescription": {
+                "text": "Tokens are accepted only in the Authorization header"
+              },
+              "fullDescription": {
+                "text": "A valid token is sent without an Authorization header through other channels: X-Auth-Token, X-Access-Token, X-API-Key, Token, cookies and query parameters. Accepting them is an undocumented credential channel that leaks through logs, referrers and CSRF."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-598",
+                  "CWE-352",
+                  "CWE-294",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "JWTX-001",
+              "name": "Advanced JWT forgeries are rejected",
+              "shortDescription": {
+                "text": "Advanced JWT forgeries are rejected"
+              },
+              "fullDescription": {
+                "text": "Signature removed (empty and absent), alg spelled \"NONE\"/\"None\"/\"nOnE\", kid path-traversal and SQL-injection values signed with an empty or guessed key, RS256-to-HS256 algorithm confusion using the issuer public key (when supplied), and a token whose header is valid but whose payload segment is re-encoded with padding. All must be rejected."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-347",
+                  "CWE-327",
+                  "CWE-89",
+                  "CWE-22",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "TOKTYPE-001",
+              "name": "Wrong-kind and out-of-state tokens are rejected",
+              "shortDescription": {
+                "text": "Wrong-kind and out-of-state tokens are rejected"
+              },
+              "fullDescription": {
+                "text": "Tokens that are genuine but must not work as an access token here are presented: an OpenID Connect ID token, a refresh token, a token issued for another environment (for example UAT against prod) and a token that was revoked after logout. Each must be rejected. Supply them with --id-token-env, --refresh-token-env, --other-env-token-env and --revoked-token-env."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc8725",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-287",
+                  "CWE-613",
+                  "CWE-345",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "RESP-001",
+              "name": "401 responses follow RFC 6750 and do not reveal more than needed",
+              "shortDescription": {
+                "text": "401 responses follow RFC 6750 and do not reveal more than needed"
+              },
+              "fullDescription": {
+                "text": "An unauthenticated request must get 401 with a WWW-Authenticate header (RFC 9110 §15.5.2). A garbage token must be answered the same way as a missing token, so responses cannot be used to tell valid-looking tokens from malformed ones."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-204",
+                  "CWE-203",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "CACHE-001",
+              "name": "Authenticated responses are not cacheable by shared caches",
+              "shortDescription": {
+                "text": "Authenticated responses are not cacheable by shared caches"
+              },
+              "fullDescription": {
+                "text": "A response served for a valid token must not be storable by shared caches: Cache-Control must contain no-store, private or no-cache, and must not say public. Cookies set by the API must carry HttpOnly, SameSite and (over HTTPS) Secure."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc9111",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-525",
+                  "CWE-524",
+                  "CWE-1004",
+                  "CWE-614",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "MASS-001",
+              "name": "Privileged properties in the request body are not honoured",
+              "shortDescription": {
+                "text": "Privileged properties in the request body are not honoured"
+              },
+              "fullDescription": {
+                "text": "With a valid token, a create or update body is extended with privileged properties (role, isAdmin, permissions, tenantId, ownerId, verified, status, price, balance). If the response echoes any of them back with the injected value, the API binds client-supplied properties it should control itself. Requires --include-mutating; refused against production."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-915",
+                  "CWE-269",
+                  "API3:2023 Broken Object Property Level Authorization"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "MASS-002",
+              "name": "Privileged properties sent to a create endpoint are not stored (read-back)",
+              "shortDescription": {
+                "text": "Privileged properties sent to a create endpoint are not stored (read-back)"
+              },
+              "fullDescription": {
+                "text": "On a create/update endpoint (public sign-up, for example) a request is sent with a unique marker and privileged properties (admin, role, isAdmin, verified, balance...). Parameterless GET endpoints are then read, with and without the valid token, looking for a stored object that carries both the marker and an injected privileged value. A match means the property was persisted, not merely echoed. Creates one record per run; requires --include-mutating; refused against production."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-915",
+                  "CWE-269",
+                  "API3:2023 Broken Object Property Level Authorization"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "TENANT-001",
+              "name": "Tenant and account headers are validated against the token",
+              "shortDescription": {
+                "text": "Tenant and account headers are validated against the token"
+              },
+              "fullDescription": {
+                "text": "For endpoints that take a tenant, organisation or account header, a valid token is sent with a different value. A 2xx answer means the header is trusted over the identity in the token (cross-tenant access); confirm manually, since some APIs legitimately return an empty result."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-639",
+                  "CWE-285",
+                  "API1:2023 Broken Object Level Authorization"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "PUBLIC-001",
+              "name": "Endpoints declared public are public and expose nothing sensitive",
+              "shortDescription": {
+                "text": "Endpoints declared public are public and expose nothing sensitive"
+              },
+              "fullDescription": {
+                "text": "Endpoints marked public (OpenAPI security: [] or an @UnAuthenticated-style annotation) are called without credentials. A 401/403 means the declaration and the behaviour disagree; a 2xx body is scanned for secrets, connection strings, personal data and internal details that a public response must not contain."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-200",
+                  "CWE-359",
+                  "CWE-1059",
+                  "API8:2023 Security Misconfiguration",
+                  "API9:2023 Improper Inventory Management"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "RATE-001",
+              "name": "Repeated failed authentication is throttled",
+              "shortDescription": {
+                "text": "Repeated failed authentication is throttled"
+              },
+              "fullDescription": {
+                "text": "A burst of requests with an invalid token (default 40, --burst-size) is sent as fast as possible. An API that never answers 429/503 or drops connections allows unlimited credential and token guessing."
+              },
+              "helpUri": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-307",
+                  "CWE-770",
+                  "API4:2023 Unrestricted Resource Consumption"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "TLS-001",
+              "name": "Authenticated traffic is not accepted over cleartext HTTP",
+              "shortDescription": {
+                "text": "Authenticated traffic is not accepted over cleartext HTTP"
+              },
+              "fullDescription": {
+                "text": "For an https:// target, the same request with a valid token is repeated over http:// (same host). It must be refused, redirected or time out; answering 2xx lets tokens travel unencrypted."
+              },
+              "helpUri": "https://www.rfc-editor.org/rfc/rfc6750#section-5.3",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-319",
+                  "CWE-523",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "GQL-001",
+              "name": "GraphQL operations require valid credentials",
+              "shortDescription": {
+                "text": "GraphQL operations require valid credentials"
+              },
+              "fullDescription": {
+                "text": "A query sent with no token, with a garbage token, or as a GET request must not execute. GraphQL servers often answer HTTP 200 with an errors array, which is accepted; a response carrying data is a failure."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/01-Testing_GraphQL",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "CWE-287",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "9.5"
+              }
+            },
+            {
+              "id": "GQL-002",
+              "name": "Introspection is not available without authentication",
+              "shortDescription": {
+                "text": "Introspection is not available without authentication"
+              },
+              "fullDescription": {
+                "text": "The schema (types, fields, arguments) must not be readable by anonymous callers: it hands an attacker the full list of operations to try."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/01-Testing_GraphQL",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-200",
+                  "CWE-306",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "GQL-003",
+              "name": "Introspection is disabled for authenticated callers in this environment",
+              "shortDescription": {
+                "text": "Introspection is disabled for authenticated callers in this environment"
+              },
+              "fullDescription": {
+                "text": "With a valid token, introspection should still be off in production. This is a hygiene check: it fails when the full schema is returned."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/01-Testing_GraphQL",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-200",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "GQL-004",
+              "name": "Batched operations do not bypass authentication",
+              "shortDescription": {
+                "text": "Batched operations do not bypass authentication"
+              },
+              "fullDescription": {
+                "text": "An array of operations sent with no credentials must be rejected as a whole. Batching is also used to multiply login or OTP attempts inside a single request, so a batch size limit should exist."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/01-Testing_GraphQL",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-306",
+                  "CWE-770",
+                  "API2:2023 Broken Authentication"
+                ],
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "GQL-005",
+              "name": "Error messages do not suggest schema field names",
+              "shortDescription": {
+                "text": "Error messages do not suggest schema field names"
+              },
+              "fullDescription": {
+                "text": "A misspelled field sent anonymously must not be answered with \"Did you mean ...\" suggestions, which let attackers rebuild the schema even when introspection is off."
+              },
+              "helpUri": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/01-Testing_GraphQL",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "CWE-209",
+                  "API8:2023 Security Misconfiguration"
+                ],
+                "security-severity": "3.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "HDR-001",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/items/{id}: expected compliant response, got missing or weak: X-Content-Type-Options: nosniff; X-Frame-Options or CSP frame-ancestors; Content-Security-Policy (HTTP 401) [host-wide check]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "HDR-001|GET /api/items/{id}|response headers"
+          }
+        },
+        {
+          "ruleId": "RATE-001",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/items/{id}: expected throttling after repeated failed authentication, got 40 rapid requests with bad credentials were all answered (401x40); no rate limiting or lockout observed [host-wide check]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "RATE-001|GET /api/items/{id}|burst of invalid-token requests"
+          }
+        },
+        {
+          "ruleId": "AUTH-006",
+          "level": "error",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (HS256 signed with the common secret \"[REDACTED]\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-006|GET /api/items/{id}|HS256 signed with the common secret \"[REDACTED]\""
+          }
+        },
+        {
+          "ruleId": "AUTHZ-003",
+          "level": "error",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 403 (401 accepted), got HTTP 200 (valid token issued to a non-allow-listed client)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-003|GET /api/items/{id}|valid token issued to a non-allow-listed client"
+          }
+        },
+        {
+          "ruleId": "AUTHZ-004",
+          "level": "error",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 403 (401 accepted), got HTTP 200 (signed JWT with unregistered client id)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-004|GET /api/items/{id}|signed JWT with unregistered client id"
+          }
+        },
+        {
+          "ruleId": "AUTH-015",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed token without exp)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-015|GET /api/items/{id}|signed token without exp"
+          }
+        },
+        {
+          "ruleId": "AUTH-016",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed nbf one hour in the future)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-016|GET /api/items/{id}|signed nbf one hour in the future"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed aud swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|GET /api/items/{id}|signed aud swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed aud and azp removed)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|GET /api/items/{id}|signed aud and azp removed"
+          }
+        },
+        {
+          "ruleId": "AUTH-019",
+          "level": "error",
+          "message": {
+            "text": "GET /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed iss swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-019|GET /api/items/{id}|signed iss swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-021",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/items/{id}: expected compliant response, got valid token rejected under lower-case \"bearer\" (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-021|GET /api/items/{id}|valid token under lower-case \"bearer\""
+          }
+        },
+        {
+          "ruleId": "AUTH-024",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/items/{id}: expected any non-2xx response, got HTTP 200 (valid then garbage Authorization header)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-024|GET /api/items/{id}|valid then garbage Authorization header"
+          }
+        },
+        {
+          "ruleId": "CACHE-001",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/items/{id}: expected compliant response, got no Cache-Control header (HTTP 200)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "CACHE-001|GET /api/items/{id}|valid token, response headers"
+          }
+        },
+        {
+          "ruleId": "AUTH-006",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (HS256 signed with the common secret \"[REDACTED]\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-006|PUT /api/items/{id}|HS256 signed with the common secret \"[REDACTED]\""
+          }
+        },
+        {
+          "ruleId": "AUTHZ-003",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 403 (401 accepted), got HTTP 200 (valid token issued to a non-allow-listed client)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-003|PUT /api/items/{id}|valid token issued to a non-allow-listed client"
+          }
+        },
+        {
+          "ruleId": "AUTHZ-004",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 403 (401 accepted), got HTTP 200 (signed JWT with unregistered client id)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-004|PUT /api/items/{id}|signed JWT with unregistered client id"
+          }
+        },
+        {
+          "ruleId": "AUTH-015",
+          "level": "warning",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed token without exp)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-015|PUT /api/items/{id}|signed token without exp"
+          }
+        },
+        {
+          "ruleId": "AUTH-016",
+          "level": "warning",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed nbf one hour in the future)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-016|PUT /api/items/{id}|signed nbf one hour in the future"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed aud swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|PUT /api/items/{id}|signed aud swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed aud and azp removed)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|PUT /api/items/{id}|signed aud and azp removed"
+          }
+        },
+        {
+          "ruleId": "AUTH-019",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed iss swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-019|PUT /api/items/{id}|signed iss swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-021",
+          "level": "warning",
+          "message": {
+            "text": "PUT /api/items/{id}: expected compliant response, got valid token rejected under lower-case \"bearer\" (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-021|PUT /api/items/{id}|valid token under lower-case \"bearer\""
+          }
+        },
+        {
+          "ruleId": "AUTH-024",
+          "level": "warning",
+          "message": {
+            "text": "PUT /api/items/{id}: expected any non-2xx response, got HTTP 200 (valid then garbage Authorization header)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-024|PUT /api/items/{id}|valid then garbage Authorization header"
+          }
+        },
+        {
+          "ruleId": "LEAK-001",
+          "level": "warning",
+          "message": {
+            "text": "PUT /api/items/{id}: expected compliant response, got exposes server file-system paths (/home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/types/json.js; /home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/read.js; /home/claude/authprobe_patched/examples/express/node_modules/raw-body/index.js) (HTTP 400)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "LEAK-001|PUT /api/items/{id}|malformed JSON body with a garbage token"
+          }
+        },
+        {
+          "ruleId": "CACHE-001",
+          "level": "warning",
+          "message": {
+            "text": "PUT /api/items/{id}: expected compliant response, got no Cache-Control header (HTTP 200)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "CACHE-001|PUT /api/items/{id}|valid token, response headers"
+          }
+        },
+        {
+          "ruleId": "MASS-001",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected compliant response, got server accepted and echoed client-supplied privileged properties: role, roles, isAdmin, is_admin, admin, permissions, scope, verified, emailVerified, status, tenantId, tenant_id, ownerId, owner_id, userId, user_id, balance, credit (HTTP 200)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "MASS-001|PUT /api/items/{id}|valid token with privileged properties added"
+          }
+        },
+        {
+          "ruleId": "AUTH-006",
+          "level": "error",
+          "message": {
+            "text": "POST /api/items: expected HTTP 401 or 403, got HTTP 201 (HS256 signed with the common secret \"[REDACTED]\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-006|POST /api/items|HS256 signed with the common secret \"[REDACTED]\""
+          }
+        },
+        {
+          "ruleId": "AUTHZ-003",
+          "level": "error",
+          "message": {
+            "text": "POST /api/items: expected HTTP 403 (401 accepted), got HTTP 201 (valid token issued to a non-allow-listed client)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-003|POST /api/items|valid token issued to a non-allow-listed client"
+          }
+        },
+        {
+          "ruleId": "AUTHZ-004",
+          "level": "error",
+          "message": {
+            "text": "POST /api/items: expected HTTP 403 (401 accepted), got HTTP 201 (signed JWT with unregistered client id)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-004|POST /api/items|signed JWT with unregistered client id"
+          }
+        },
+        {
+          "ruleId": "AUTH-015",
+          "level": "warning",
+          "message": {
+            "text": "POST /api/items: expected HTTP 401 or 403, got HTTP 201 (signed token without exp)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-015|POST /api/items|signed token without exp"
+          }
+        },
+        {
+          "ruleId": "AUTH-016",
+          "level": "warning",
+          "message": {
+            "text": "POST /api/items: expected HTTP 401 or 403, got HTTP 201 (signed nbf one hour in the future)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-016|POST /api/items|signed nbf one hour in the future"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "POST /api/items: expected HTTP 401 or 403, got HTTP 201 (signed aud swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|POST /api/items|signed aud swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "POST /api/items: expected HTTP 401 or 403, got HTTP 201 (signed aud and azp removed)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|POST /api/items|signed aud and azp removed"
+          }
+        },
+        {
+          "ruleId": "AUTH-019",
+          "level": "error",
+          "message": {
+            "text": "POST /api/items: expected HTTP 401 or 403, got HTTP 201 (signed iss swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-019|POST /api/items|signed iss swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-021",
+          "level": "warning",
+          "message": {
+            "text": "POST /api/items: expected compliant response, got valid token rejected under lower-case \"bearer\" (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-021|POST /api/items|valid token under lower-case \"bearer\""
+          }
+        },
+        {
+          "ruleId": "AUTH-024",
+          "level": "warning",
+          "message": {
+            "text": "POST /api/items: expected any non-2xx response, got HTTP 201 (valid then garbage Authorization header)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-024|POST /api/items|valid then garbage Authorization header"
+          }
+        },
+        {
+          "ruleId": "LEAK-001",
+          "level": "warning",
+          "message": {
+            "text": "POST /api/items: expected compliant response, got exposes server file-system paths (/home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/types/json.js; /home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/read.js; /home/claude/authprobe_patched/examples/express/node_modules/raw-body/index.js) (HTTP 400)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "LEAK-001|POST /api/items|malformed JSON body with a garbage token"
+          }
+        },
+        {
+          "ruleId": "CACHE-001",
+          "level": "warning",
+          "message": {
+            "text": "POST /api/items: expected compliant response, got no Cache-Control header (HTTP 201)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "CACHE-001|POST /api/items|valid token, response headers"
+          }
+        },
+        {
+          "ruleId": "AUTH-006",
+          "level": "error",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 401 or 403, got HTTP 200 (HS256 signed with the common secret \"[REDACTED]\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-006|GET /api/admin/stats|HS256 signed with the common secret \"[REDACTED]\""
+          }
+        },
+        {
+          "ruleId": "AUTHZ-003",
+          "level": "error",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 403 (401 accepted), got HTTP 200 (valid token issued to a non-allow-listed client)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-003|GET /api/admin/stats|valid token issued to a non-allow-listed client"
+          }
+        },
+        {
+          "ruleId": "AUTHZ-004",
+          "level": "error",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 403 (401 accepted), got HTTP 200 (signed JWT with unregistered client id)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-004|GET /api/admin/stats|signed JWT with unregistered client id"
+          }
+        },
+        {
+          "ruleId": "AUTH-015",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 401 or 403, got HTTP 200 (signed token without exp)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-015|GET /api/admin/stats|signed token without exp"
+          }
+        },
+        {
+          "ruleId": "AUTH-016",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 401 or 403, got HTTP 200 (signed nbf one hour in the future)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-016|GET /api/admin/stats|signed nbf one hour in the future"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 401 or 403, got HTTP 200 (signed aud swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|GET /api/admin/stats|signed aud swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 401 or 403, got HTTP 200 (signed aud and azp removed)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|GET /api/admin/stats|signed aud and azp removed"
+          }
+        },
+        {
+          "ruleId": "AUTH-019",
+          "level": "error",
+          "message": {
+            "text": "GET /api/admin/stats: expected HTTP 401 or 403, got HTTP 200 (signed iss swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-019|GET /api/admin/stats|signed iss swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-021",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/admin/stats: expected compliant response, got valid token rejected under lower-case \"bearer\" (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-021|GET /api/admin/stats|valid token under lower-case \"bearer\""
+          }
+        },
+        {
+          "ruleId": "AUTH-024",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/admin/stats: expected any non-2xx response, got HTTP 200 (valid then garbage Authorization header)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-024|GET /api/admin/stats|valid then garbage Authorization header"
+          }
+        },
+        {
+          "ruleId": "CACHE-001",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/admin/stats: expected compliant response, got no Cache-Control header (HTTP 200)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/admin/stats",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "CACHE-001|GET /api/admin/stats|valid token, response headers"
+          }
+        },
+        {
+          "ruleId": "AUTH-001",
+          "level": "error",
+          "message": {
+            "text": "GET /api/shadow: expected HTTP 401 or 403, got HTTP 200 (no Authorization header) Code check: no guard or middleware was found around the route declaration at server.js:35, which agrees with this result."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/shadow",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-001|GET /api/shadow|no Authorization header"
+          }
+        },
+        {
+          "ruleId": "CACHE-001",
+          "level": "warning",
+          "message": {
+            "text": "GET /api/shadow: expected compliant response, got no Cache-Control header (HTTP 200)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "GET /api/shadow",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "CACHE-001|GET /api/shadow|valid token, response headers"
+          }
+        },
+        {
+          "ruleId": "AUTH-006",
+          "level": "error",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (HS256 signed with the common secret \"[REDACTED]\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-006|DELETE /api/items/{id}|HS256 signed with the common secret \"[REDACTED]\""
+          }
+        },
+        {
+          "ruleId": "AUTHZ-003",
+          "level": "error",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 403 (401 accepted), got HTTP 200 (valid token issued to a non-allow-listed client)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-003|DELETE /api/items/{id}|valid token issued to a non-allow-listed client"
+          }
+        },
+        {
+          "ruleId": "AUTHZ-004",
+          "level": "error",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 403 (401 accepted), got HTTP 200 (signed JWT with unregistered client id)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTHZ-004|DELETE /api/items/{id}|signed JWT with unregistered client id"
+          }
+        },
+        {
+          "ruleId": "AUTH-015",
+          "level": "warning",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed token without exp)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-015|DELETE /api/items/{id}|signed token without exp"
+          }
+        },
+        {
+          "ruleId": "AUTH-016",
+          "level": "warning",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed nbf one hour in the future)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-016|DELETE /api/items/{id}|signed nbf one hour in the future"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed aud swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|DELETE /api/items/{id}|signed aud swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-018",
+          "level": "error",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed aud and azp removed)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-018|DELETE /api/items/{id}|signed aud and azp removed"
+          }
+        },
+        {
+          "ruleId": "AUTH-019",
+          "level": "error",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected HTTP 401 or 403, got HTTP 200 (signed iss swapped)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-019|DELETE /api/items/{id}|signed iss swapped"
+          }
+        },
+        {
+          "ruleId": "AUTH-021",
+          "level": "warning",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected compliant response, got valid token rejected under lower-case \"bearer\" (HTTP 401); RFC 9110 says the scheme is case-insensitive (HTTP 401)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-021|DELETE /api/items/{id}|valid token under lower-case \"bearer\""
+          }
+        },
+        {
+          "ruleId": "AUTH-024",
+          "level": "warning",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected any non-2xx response, got HTTP 200 (valid then garbage Authorization header)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "AUTH-024|DELETE /api/items/{id}|valid then garbage Authorization header"
+          }
+        },
+        {
+          "ruleId": "CACHE-001",
+          "level": "warning",
+          "message": {
+            "text": "DELETE /api/items/{id}: expected compliant response, got no Cache-Control header (HTTP 200)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "DELETE /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "CACHE-001|DELETE /api/items/{id}|valid token, response headers"
+          }
+        },
+        {
+          "ruleId": "LEAK-002",
+          "level": "error",
+          "message": {
+            "text": "PUT /api/items/{id}: expected error responses reveal no internal details, got 4 sensitive detail(s) across 131 error response(s): server file-system paths (/home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/types/json.js; /home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/read.js; /home/claude/authprobe_patched/examples/express/node_modules/raw-body/index.js)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "PUT /api/items/{id}",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "LEAK-002|PUT /api/items/{id}|first seen on: malformed JSON body with a garbage token (LEAK-001)"
+          }
+        },
+        {
+          "ruleId": "LEAK-002",
+          "level": "error",
+          "message": {
+            "text": "POST /api/items: expected error responses reveal no internal details, got 4 sensitive detail(s) across 131 error response(s): server file-system paths (/home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/types/json.js; /home/claude/authprobe_patched/examples/express/node_modules/body-parser/lib/read.js; /home/claude/authprobe_patched/examples/express/node_modules/raw-body/index.js)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "POST /api/items",
+                  "kind": "function"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "authprobe/v1": "LEAK-002|POST /api/items|first seen on: malformed JSON body with a garbage token (LEAK-001)"
+          }
+        }
+      ]
+    }
+  ]
+}

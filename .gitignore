@@ -1,0 +1,12 @@
+node_modules/
+dist/
+authprobe-report/
+*.tgz
+.DS_Store
+target/
+.venv/
+__pycache__/
+vendor/
+.env
+.authproberc.json
+!/fixtures/langs/node_modules/

@@ -1,0 +1,7 @@
+Endpoint  Methods   Rule                      
+--------  --------  --------------------------
+api.f     DELETE    /api/v1/files/<path:name> 
+api.p     GET, PUT  /api/v1/patients/<int:pid>
+api.pc    POST      /api/v1/patients          
+h         GET       /healthz                  
+static    GET       /static/<path:filename>   

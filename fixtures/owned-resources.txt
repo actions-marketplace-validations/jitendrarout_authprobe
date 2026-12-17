@@ -1,0 +1,3 @@
+# resources owned by the primary test user (alice)
+GET /api/orders/1
+GET /api/my-orders/1

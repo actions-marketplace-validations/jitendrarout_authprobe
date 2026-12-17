@@ -1,0 +1,11 @@
+└── /
+    ├── healthz (GET, HEAD)
+    └── api/v1/
+        ├── patients (POST)
+        │   └── /
+        │       └── :id (GET, HEAD, PUT, PATCH)
+        │           └── /roles/
+        │               └── :roleId (DELETE)
+        └── files/
+            └── * (GET, HEAD)
+

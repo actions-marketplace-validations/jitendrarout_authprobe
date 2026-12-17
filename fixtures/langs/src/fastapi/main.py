@@ -1,0 +1,6 @@
+from fastapi import APIRouter
+router = APIRouter(prefix="/v1x")
+@router.get("/users/{user_id}")
+def g(user_id: int): ...
+@router.post("/users")
+def p(): ...

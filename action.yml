@@ -1,0 +1,28 @@
+name: authprobe
+description: Test whether an API really enforces authentication and authorization (401/403) and publish SARIF/JUnit/HTML reports.
+author: Jitendra Rout
+inputs:
+  args:
+    description: "Arguments passed to authprobe, e.g. --base-url ... --openapi openapi.json --token-env API_TOKEN --i-have-authorization"
+    required: true
+  version:
+    description: "authprobe version to run. Pin an exact version (e.g. 0.5.0) in production workflows."
+    default: latest
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: 22 }
+    - shell: bash
+      # Inputs are passed via the environment and split with shlex, never interpolated into shell source,
+      # so a value such as a PR title cannot inject commands.
+      env:
+        AUTHPROBE_ARGS: ${{ inputs.args }}
+        AUTHPROBE_VERSION: ${{ inputs.version }}
+      run: |
+        python3 - <<'PY'
+        import os, shlex, subprocess, sys
+        cmd = ["npx", "--yes", "authprobe@" + os.environ["AUTHPROBE_VERSION"], *shlex.split(os.environ["AUTHPROBE_ARGS"])]
+        sys.exit(subprocess.call(cmd))
+        PY
+branding: { icon: shield, color: blue }
