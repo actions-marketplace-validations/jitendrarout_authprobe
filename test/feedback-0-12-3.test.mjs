@@ -23,11 +23,12 @@ const tmp = () => mkdtempSync(join(tmpdir(), 'ap1203-'));
 const issuer = (dir) => { const f = join(dir, 'issue.mjs'); writeFileSync(f, "const [port, role] = process.argv.slice(2); const r = await fetch(`http://127.0.0.1:${port}/issue?role=${role}`); process.stdout.write(await r.text());\n"); return f; };
 
 /**
- * A Django-style app: sessions end after IDLE ms without use, an unauthenticated request is redirected to /login/,
+ * A Django-style app: sessions end after `idle` ms without use, an unauthenticated request is redirected to /login/,
  * logout ends the session and redirects to /login/. GET /slow is slow for anonymous requests, so the main pass
  * takes longer than the idle timeout before the role matrix and the flows run.
  */
-function djangoish({ idle = 400 } = {}) {
+// idle is generous because each tokenCmd starts a node process, which can take several hundred ms on a CI runner.
+function djangoish({ idle = 2500 } = {}) {
   const sessions = new Map();
   return http.createServer((req, res) => {
     let raw = ''; req.on('data', (d) => (raw += d)); req.on('end', () => {
@@ -38,7 +39,7 @@ function djangoish({ idle = 400 } = {}) {
       if (tok === 'main-static') who = 'parent';
       else { const s = sessions.get(tok); if (s && Date.now() - s.last < idle) { s.last = Date.now(); who = s.role; } else sessions.delete(tok); }
       const toLogin = () => { res.writeHead(302, { location: `/login/?next=${u.pathname}` }); res.end(); };
-      if (!who) return u.pathname === '/slow' ? setTimeout(toLogin, 600) : toLogin();
+      if (!who) return u.pathname === '/slow' ? setTimeout(toLogin, idle + 300) : toLogin();
       if (u.pathname === '/logout/' && req.method === 'POST') { sessions.delete(tok); return toLogin(); }
       if (u.pathname === '/admin/stats') { res.writeHead(who === 'parent' ? 200 : 403, { 'content-type': 'application/json' }); return res.end('{}'); }
       res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ role: who }));

@@ -1,6 +1,6 @@
 # Template: verify on a throwaway tag in your own repository before relying on it.
 name: release
-on: { push: { tags: ["v*"] } }
+on: { push: { tags: ["v*.*.*"] } }   # full versions only: moving the v0 tag must not publish again
 jobs:
   npm:
     runs-on: ubuntu-latest
