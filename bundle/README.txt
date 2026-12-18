@@ -1,4 +1,4 @@
-authprobe 0.12.1
+authprobe 0.12.2
 
 Paste this folder anywhere in your repository (e.g. tools/authprobe/) and run from the repository root:
 

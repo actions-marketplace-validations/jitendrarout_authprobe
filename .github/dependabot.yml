@@ -1,8 +1,27 @@
 version: 2
 updates:
+  # authprobe itself
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # keep the Node type definitions at the minimum supported Node version (engines: node >= 20)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+
+  # Sample APIs used as test targets (not shipped in the npm package or the bundle).
+  # One grouped pull request per week keeps them free of known-vulnerable dependencies.
+  - package-ecosystem: npm
+    directories: ["/examples/express", "/examples/nestjs"]
+    schedule: { interval: weekly }
+    groups:
+      examples:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    commit-message: { prefix: "examples" }
