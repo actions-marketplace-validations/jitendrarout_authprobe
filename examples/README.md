@@ -10,7 +10,7 @@ The same small API (7 endpoints: public health, get/create/update/delete item, a
 | `go/` | net/http (Go 1.22) | yes (`go build`) | token accepted in the URL (AUTH-008) |
 | `php/` | PHP, Slim-style routes | yes (`php -S`) | `alg:none` accepted (AUTH-003) |
 | `rust/` | axum | yes (`cargo build --release`) | none |
-| `nestjs/` | NestJS 10 (real framework) | yes (`npm install && npx tsc`, then `node dist/main.js`) | CORS reflects any Origin with credentials (AUTH-014) |
+| `nestjs/` | NestJS 11 (real framework) | yes (`npm install && npx tsc`, then `node dist/main.js`) | CORS reflects any Origin with credentials (AUTH-014) |
 | `java-spring/` | Spring MVC annotations on a **shim** | yes (`javac`, JDK only) | none |
 | `ruby-sinatra/` | Sinatra DSL on a **shim** | yes (Ruby only) | trusts `X-Forwarded-For: 127.0.0.1` to skip auth (AUTH-011) |
 | `php-laravel/` | Laravel routes/controllers/FormRequest on a **shim** | yes (`php -S`) | any auth scheme word accepted, not only `Bearer` (AUTH-002) |
