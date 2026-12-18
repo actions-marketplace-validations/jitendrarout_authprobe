@@ -48,8 +48,27 @@ Each of the ten sample APIs is run with `examples/sample-openapi.json`, which om
 
 | Check | Result |
 |---|---|
-| ROLE-001 | Exactly the two planted escalations, nothing else (member on `/staff/export`, librarian on `/admin/audit`). After the audit guard is fixed and the run repeated with `--baseline`: 0 new, 2 fixed. |
+| ROLE-001 | Exactly the two planted escalations, nothing else (member on `/staff/export`, librarian on `/admin/audit`). After the audit guard is fixed and the run repeated with `--baseline`: 0 new, 2 fixed. (The lab policy later made `POST /books/v1` staff-only, which adds a third escalation; see the 0.12.3 re-run below.) |
 | Also found, not planted | JWTs signed with the secret `random` accepted on every endpoint (AUTH-006, critical); a valid token under the wrong scheme `Token` accepted on the five new routes, whose guard reads the token without checking the scheme (AUTH-002, critical); open `/users/v1/_debug` with plaintext passwords; open `/openapi.yaml` and `/ui/`; mass assignment on register; version banner, no rate limit, cacheable responses. |
 | Errors left | 2 to 3 per run, all explained: `POST /books/v1` returns 400 because the book title is unique and the probe's earlier baseline created it; one AUTH-021 row on `DELETE` because the baseline already consumed the sample user. |
 
 The first runs exposed four defects in authprobe, all fixed in 0.8.1 with tests that fail without the fix: the role matrix probed DELETE in the middle and removed the users behind later roles' tokens (making their columns meaningless); the main pass did the same to the sample record; a route listed in the route dump was reported "documented but not served" because its sample id answered 404; and AUTH-021 called a 404 "token rejected". Still true: this is one deliberately vulnerable app of my own construction, the librarian/admin policy was written by me, and nothing has been run against a service of yours.
+
+## 0.12.3: re-run of the three-role VAmPI lab
+
+0.12.3 changes how role and flow tokens are fetched, how ENUM-002 compares sign-in answers, and how SESS-001 and the role matrix read redirects to a sign-in page. To check that none of this hides a real finding, the lab was rebuilt and all three steps of `test-lab.sh` were run with 0.12.3 and again with 0.12.2 (`npx authprobe@0.12.2`), each time on a fresh database.
+
+| Step | 0.12.3 | Compared with 0.12.2 |
+|---|---|---|
+| 1. Role matrix only | 22 checks: 18 pass, 3 fail, 1 skip, 0 errors | Identical, including the matrix summary and warnings |
+| 2. Full run with token and roles | 3,561 checks: 165 fail, 3 errors | Identical |
+| 3. Every check family | 3,571 checks: 174 fail (144 distinct checks), 3 errors | Identical: no finding gained or lost |
+
+| Check | Result |
+|---|---|
+| ROLE-001 | Three escalations: member on `/staff/export`, librarian on `/admin/audit` (both planted), and member on `POST /books/v1`. The third is correct under the lab's current policy, which allows only librarian and admin to add books, while VAmPI lets anyone signed in do it. The lab README already expects all three. |
+| SESS-001 | FAIL: VAmPI's logout does not revoke the JWT. |
+| ENUM-002 | FAIL: VAmPI answers "Username does not exist" and "Password is not correct" differently. The new comparison, which ignores CSRF fields and random identifiers, still reports a real difference in wording. |
+| AUTH-006, AUTH-002, mass assignment, OAuth, flows | Unchanged from 0.12.2. |
+
+Present in both versions, so not caused by 0.12.3: in step 3 the member column shows 401 on `POST /auth/logout`, where the policy allows it. The matrix probes VAmPI's planted "change any user's password" bug (`PUT /users/v1/{username}/password`) with the member's own name, which really changes that password. After that the member's `tokenCmd` can no longer sign in, so the refreshed token is refused. authprobe reports this with a warning on the role. Like the admin account deleted by the DELETE probe, this comes from how the lab is built and is not a tool defect.

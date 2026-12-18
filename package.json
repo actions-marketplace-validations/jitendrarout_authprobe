@@ -1,6 +1,6 @@
 {
   "name": "authprobe",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "description": "authprobe: API authentication and authorization test tool. Finds endpoints that answer when they should return 401/403 (missing, forged and expired JWTs, BOLA/IDOR, role escalation, session and OAuth checks). One file, no install. SARIF, JUnit, JSON, HTML reports.",
   "type": "module",
   "license": "Apache-2.0",

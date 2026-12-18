@@ -28,4 +28,6 @@ node authprobe.mjs --base-url http://localhost:3000 --i-have-authorization \
 | `setup` | if this step does not meet its expectation the flow is an ERROR (the scene could not be set), not a finding |
 | `cleanup` | always runs at the end and never changes the verdict |
 
+Right before each flow, authprobe fetches fresh tokens for the identities it uses (`main` with `--token-cmd`, a role with `tokenCmd`), because flows run near the end of a long run. A step refused with 401 or a redirect to the sign-in page, for an identity whose token could not be fetched again, says that an expired session may be the cause.
+
 A step that does not meet its expectation is a FLOW-001 finding with the flow's `severity` (default high). A flow whose credentials or write permission are missing is a SKIP that says what is missing. Captured values whose name looks like a secret (`token`, `secret`, `key`, `password`, `code`...) are removed from every report file.

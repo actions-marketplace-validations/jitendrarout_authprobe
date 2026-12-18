@@ -55,6 +55,8 @@ export interface AccessRules {
   location?: string;
 }
 const SIGN_IN_LOCATION = /(^|[/?=&_-])(log_?in|sign_?in|sso|auth(orize)?|authenticate|session\/new|account\/login)([/?=&_#.-]|$)/i;
+/** True for a 3xx answer that sends the client to a sign-in page: how browser-style apps say "no valid session". */
+export const isSignInRedirect = (status: number | undefined, location: string | undefined): boolean => status !== undefined && status >= 300 && status < 400 && !!location && SIGN_IN_LOCATION.test(location);
 export function observedAccess(status?: number, rules: AccessRules = {}): RoleCell['observed'] {
   if (status === undefined) return 'unclear';
   if (status >= 200 && status < 300) return 'allow';

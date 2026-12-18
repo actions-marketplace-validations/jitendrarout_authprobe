@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { abs, bearer, call, ok2 } from './lifecycle.js';
+import { isSignInRedirect } from './roles.js';
 import type { Result, RunConfig, ScenarioMeta, Severity } from './types.js';
 
 /**
@@ -80,8 +81,12 @@ export interface FlowsOutput { results: Result[]; metas: ScenarioMeta[] }
 
 export async function runFlows(cfg: RunConfig, flows: Flow[], secrets: string[]): Promise<FlowsOutput> {
   const results: Result[] = []; const cr = cfg.credentials;
+  // Tokens fetched again right before a flow (main via --token-cmd, a role via its tokenCmd). Flows run near the end of a long run,
+  // after the application may already have ended the sessions read at start-up.
+  const fresh = new Map<string, string>();
   const tokenFor = (who: string): { token?: string; missing?: string } => {
     if (who === 'none') return {};
+    if (fresh.has(who)) return { token: fresh.get(who) };
     if (who === 'main') return cr.valid ? { token: cr.valid } : { missing: 'main (--token-env or --token-cmd)' };
     if (who === 'other') return cr.otherUser ? { token: cr.otherUser } : { missing: 'other (--other-user-token-env)' };
     const role = cfg.roles?.find((r) => r.name === who);
@@ -94,6 +99,11 @@ export async function runFlows(cfg: RunConfig, flows: Flow[], secrets: string[])
     if (writes && !cfg.includeMutating) { push('SKIP', '-', 'the flow sends state-changing requests; add --include-mutating (on by default for localhost)'); continue; }
     const need = flow.steps.map((s) => tokenFor(s.as).missing).find(Boolean);
     if (need) { push('SKIP', '-', `needs credentials that were not given: ${need}`); continue; }
+    fresh.clear();
+    for (const who of new Set(flow.steps.map((s) => s.as).filter((w) => w !== 'none' && w !== 'other'))) {
+      const t = cfg.refreshToken ? await cfg.refreshToken(who === 'main' ? 'valid' : who).catch(() => undefined) : undefined;
+      if (t) { fresh.set(who, t); secrets.push(t); }
+    }
 
     const vars: Record<string, string> = { rand: randomBytes(4).toString('hex') };
     let outcome: { status: Result['status']; expected: string; actual: string; ev?: Result['evidence'] } | undefined;
@@ -118,7 +128,10 @@ export async function runFlows(cfg: RunConfig, flows: Flow[], secrets: string[])
       const missingBody = (s.bodyContains ?? []).filter((x) => !r.body.includes(fill(x, vars)));
       const leakedBody = (s.bodyNotContains ?? []).filter((x) => r.body.includes(fill(x, vars)));
       if (statusOk && !missingBody.length && !leakedBody.length) continue;
-      const why = !statusOk ? `answered HTTP ${r.status}, expected ${describeExpect(s.expect)}` : leakedBody.length ? `the answer contains "${leakedBody[0]}", which it must not` : `the answer does not contain "${missingBody[0]}"`;
+      // A refusal where access was expected, with a token that could not be fetched again, is most often an expired session.
+      const refusedAs = !statusOk && s.as !== 'none' && !fresh.has(s.as) && (r.status === 401 || isSignInRedirect(r.status, r.headers['location']));
+      const why = (!statusOk ? `answered HTTP ${r.status}${isSignInRedirect(r.status, r.headers['location']) ? ` (redirect to ${r.headers['location']})` : ''}, expected ${describeExpect(s.expect)}` : leakedBody.length ? `the answer contains "${leakedBody[0]}", which it must not` : `the answer does not contain "${missingBody[0]}"`)
+        + (refusedAs ? `. If the ${s.as} token or session had expired by the time the flows ran, this is not a real result; ${s.as === 'main' ? 'use --token-cmd' : `give role "${s.as}" a tokenCmd`} so authprobe fetches a fresh token before each flow` : '');
       if (s.setup) outcome = { status: 'ERROR', expected: describeExpect(s.expect), actual: `the scene could not be set: ${label} ${why}`, ev };
       else outcome = { status: 'FAIL', expected: describeExpect(s.expect), actual: `${label} ${why}`, ev };
       break;

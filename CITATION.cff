@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it."
 title: "authprobe: an API authentication and authorization test harness"
-version: 0.12.2
+version: 0.12.3
 license: Apache-2.0
 authors:
   - family-names: Rout

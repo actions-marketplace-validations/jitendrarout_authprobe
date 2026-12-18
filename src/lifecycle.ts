@@ -1,7 +1,7 @@
 import { cookieMode, withCsrf } from './http.js';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { tokenFromCommand } from './tokens.js';
-import { ruleMatches } from './roles.js';
+import { isSignInRedirect, ruleMatches } from './roles.js';
 import type { Endpoint, LifecycleConfig, Result, RunConfig, ScenarioMeta, Severity } from './types.js';
 
 /**
@@ -47,7 +47,14 @@ export async function call(cfg: RunConfig, method: string, url: string, o: { hea
 export const abs = (cfg: RunConfig, u: string): string => (/^https?:\/\//i.test(u) ? u : cfg.baseUrl.replace(/\/$/, '') + (u.startsWith('/') ? u : '/' + u));
 export const ok2 = (s?: number): boolean => s !== undefined && s >= 200 && s < 300;
 export const bearer = (t: string): Record<string, string> => ({ authorization: `Bearer ${t}` });
-const shape = (s: string, hide: string[]): string => hide.reduce((x, h) => (h ? x.split(h).join('') : x), s).toLowerCase().replace(/[0-9a-f]{8}-[0-9a-f-]{27}|\d+/g, '#').replace(/\s+/g, ' ').trim();
+// Values that differ on every render and say nothing about the sign-in result: hidden form fields (Django csrfmiddlewaretoken,
+// Rails authenticity_token, Laravel _token, ASP.NET __RequestVerificationToken), CSRF meta tags, and long random strings (request ids, nonces).
+const blankAttr = (tag: string, attr: string): string => tag.replace(new RegExp(`\\b${attr}\\s*=\\s*("[^"]*"|'[^']*'|[^\\s>]*)`, 'i'), `${attr}=""`);
+export const maskVolatile = (s: string): string => s
+  .replace(/<input\b[^>]*>/gi, (tag) => (/\btype\s*=\s*["']?hidden\b/i.test(tag) ? blankAttr(tag, 'value') : tag))
+  .replace(/<meta\b[^>]*>/gi, (tag) => (/\bname\s*=\s*["']?[\w-]*(csrf|xsrf|token)/i.test(tag) ? blankAttr(tag, 'content') : tag))
+  .replace(/[A-Za-z0-9_+/=-]{20,}/g, (m) => (/\d/.test(m) && /[A-Za-z]/.test(m) ? '~' : m));
+export const shape = (s: string, hide: string[]): string => maskVolatile(hide.reduce((x, h) => (h ? x.split(h).join('') : x), s)).toLowerCase().replace(/[0-9a-f]{8}-[0-9a-f-]{27}|\d+/g, '#').replace(/\s+/g, ' ').trim();
 
 export interface LifecycleInput { cfg: RunConfig; endpoints: Endpoint[]; wanted: (id: string) => boolean }
 export interface LifecycleOutput { results: Result[]; metas: ScenarioMeta[] }
@@ -79,16 +86,19 @@ export async function runLifecycle({ cfg, endpoints, wanted }: LifecycleInput): 
         lc.secrets.push(token);
         const candidates = endpoints.filter((e) => e.method === 'GET' && !e.public && !e.relativeTo && !/\{[^}]+\}/.test(e.path) && e !== logoutEp).slice(0, 8);
         let using: Endpoint | undefined;
-        for (const c of candidates) { const r = await call(cfg, 'GET', abs(cfg, c.requestPath), { headers: bearer(token) }); if (ok2(r.status)) { using = c; break; } }
+        // Same Accept header as the main probes: browser-style apps answer "*/*" with a sign-in redirect where an API client gets 401.
+        const asApi = { ...bearer(token), accept: Object.entries(cfg.extraHeaders ?? {}).find(([k]) => k.toLowerCase() === 'accept')?.[1] ?? 'application/json' };
+        for (const c of candidates) { const r = await call(cfg, 'GET', abs(cfg, c.requestPath), { headers: asApi }); if (ok2(r.status)) { using = c; break; } }
         if (!using) skip(id, label, 'no GET endpoint accepted the fresh token, so there is nothing to compare before and after logout');
         else {
-          const out = await call(cfg, logoutEp.method, abs(cfg, logoutEp.requestPath ?? logoutEp.path), { headers: bearer(token), ...(logoutEp.method === 'GET' ? {} : { body: '{}' }) });
-          const again = await call(cfg, 'GET', abs(cfg, using.requestPath), { headers: bearer(token) });
+          const out = await call(cfg, logoutEp.method, abs(cfg, logoutEp.requestPath ?? logoutEp.path), { headers: asApi, ...(logoutEp.method === 'GET' ? {} : { body: '{}' }) });
+          const again = await call(cfg, 'GET', abs(cfg, using.requestPath), { headers: asApi });
           const ev = { method: 'GET', url: abs(cfg, using.requestPath), status: again.status, note: `logout answered ${out.status ?? out.error}` };
           if (out.status === undefined || out.status >= 500) push(id, label, 'ERROR', 'logout accepted', `logout request failed (${out.error ?? 'HTTP ' + out.status}); cannot judge`, ev);
           else if (out.status === 400 || out.status === 422) push(id, label, 'ERROR', 'logout accepted', `logout answered HTTP ${out.status}: it probably needs a body such as the refresh token; the token was not logged out`, ev);
           else if (out.status === 401 || out.status === 403 || out.status === 404) push(id, label, 'SKIP', '-', `logout answered HTTP ${out.status} with the fresh token, so it was not logged out`, ev);
           else if (again.status === 401 || again.status === 403) push(id, label, 'PASS', 'the token is refused after logout', `HTTP ${again.status} on ${using.method} ${using.path} after logout (it answered 2xx before)`, ev);
+          else if (isSignInRedirect(again.status, again.location)) push(id, label, 'PASS', 'the token is refused after logout', `HTTP ${again.status} redirect to the sign-in page (${again.location}) on ${using.method} ${using.path} after logout (it answered 2xx before)`, ev);
           else if (ok2(again.status)) push(id, label, 'FAIL', 'the token is refused after logout', `${using.method} ${using.path} still answers HTTP ${again.status} with the token after logout answered HTTP ${out.status}: the token was not revoked`, ev);
           else push(id, label, 'ERROR', 'the token is refused after logout', `HTTP ${again.status ?? again.error} on ${using.method} ${using.path} after logout; not conclusive`, ev);
         }

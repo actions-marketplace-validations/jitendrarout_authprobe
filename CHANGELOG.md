@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.3 (fixes from a run against a Django-style application)
+
+- Role matrix and flows: each role's `tokenCmd` (and `--token-cmd` for `main` in flows) runs again right before the matrix and before each flow. Before, tokens were fetched once at start-up, and on a run longer than the application's idle-session timeout every role was refused and every flow failed.
+- Role matrix: a role whose every request was refused by a redirect to the sign-in page (not only by 401) gets the "token or session looks expired" warning, and a `tokenEnv` role whose token is more than 20 minutes old when the matrix starts gets a warning to use `tokenCmd`. A failing flow step refused with 401 or a sign-in redirect says that an expired session may be the cause.
+- ENUM-002: hidden form fields (Django `csrfmiddlewaretoken`, Rails `authenticity_token`, Laravel `_token`, ASP.NET `__RequestVerificationToken`), CSRF meta tags and long random strings are ignored when the two sign-in answers are compared. Before, every Django, Rails, Laravel or ASP.NET login form was a false finding.
+- SESS-001: requests carry the same `Accept` header as the main probes (`application/json`, or yours from `--header-env`), and a redirect to the sign-in page after logout counts as the session being refused. Before, a browser-style app's 302 to `/login/` was reported as "not conclusive".
+- Role matrix: on logout-type routes a redirect to the sign-in page counts as access for a role the policy allows (it is what a successful logout looks like) and as unclear for one it denies. Before, every role was reported as refused on logout.
+
 ## 0.12.2
 
 - GitHub Action renamed to "authprobe API Security Test" for the GitHub Marketplace (the name "authprobe" is taken there). Use it as `uses: jitendrarout/authprobe@v0`.

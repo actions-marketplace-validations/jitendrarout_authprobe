@@ -125,6 +125,8 @@ export interface RunConfig {
   sessionEnding?: string[];
   /** Gets a fresh token for "valid" or for a role by name (from --token-cmd, a role's tokenCmd or the OAuth settings). Used because a session-ending route kills the token it is called with. */
   refreshToken?: (who: string) => Promise<string | undefined>;
+  /** How old (ms since the run started) a role token that cannot be refetched may get before the matrix warns that its session may have expired. Default 20 minutes; set by tests. */
+  staleTokenMs?: number;
   scenarios?: string[];  // subset of ids
   /** Roles for the access matrix (ROLE-001): each role has a token and a policy saying which endpoints it may reach. */
   roles?: RoleDef[];

@@ -18,7 +18,7 @@
 
 - A rule is `[METHOD ]pattern`. `*` matches anything including slashes, `{x}` matches exactly one path segment (parameter names do not matter), and `:id` is accepted too.
 - **Deny wins over allow, and anything not allowed is denied.** Keep the list short and write only what the role may do.
-- `tokenCmd` (a command that prints a token, no shell) can be used instead of `tokenEnv`.
+- `tokenCmd` (a command that prints a token, no shell) can be used instead of `tokenEnv`. Prefer it for applications with short sessions: the matrix runs after every other check, and authprobe runs `tokenCmd` again right before the matrix (and before each flow), so an idle-session timeout during the main pass does not empty the role's column.
 
 ## 2. Get one token per role and run
 
@@ -51,14 +51,14 @@ Roles usually own different records, so one shared sample id makes every other r
 - **Escalation** (FAIL, high): a role got a 2xx on an endpoint its policy denies. The finding names the roles and carries a curl command with `${ROLE_<NAME>_TOKEN}` in place of the token.
 - **Refused where the policy allows**: reported in the matrix, not as a failure. Causes: your policy is wrong, an object-level rule (the sample id belongs to someone else), or a real bug. Check these before concluding anything.
 - **Unclear**: 400/422 (validation answered first), 404/405/410, redirects and server errors say nothing certain about authorization. They are shown as `?` and never counted as a pass.
-- Warnings at the top of the matrix: a role whose every request was answered 401 (expired token), or that never received a 2xx (wrong token, wrong ids, wrong bodies). Fix those first; that column is meaningless until then.
+- Warnings at the top of the matrix: a role whose every request was refused (401, or a redirect to the sign-in page: an expired token or session), a `tokenEnv` role whose token is more than 20 minutes old when the matrix starts, or a role that never received a 2xx (wrong token, wrong ids, wrong bodies). Fix those first; that column is meaningless until then.
 - A "no credentials" column shows what an anonymous request got, taken from AUTH-001.
 
 Public endpoints, relative duplicates and data-reset routes are left out and counted. The summary line and the report say how many.
 
 ## Reset and session-ending routes
 
-Routes that wipe or reseed data (create_db, reset, truncate, ...) are skipped and listed by name; `--include-reset` probes them last. Routes that end a session (logout, revoke, token refresh) run after the others, and with `tokenCmd` a fresh token is fetched for the role before each of them. Add your own with `--session-ending '<rules>'`.
+Routes that wipe or reseed data (create_db, reset, truncate, ...) are skipped and listed by name; `--include-reset` probes them last. Routes that end a session (logout, revoke, token refresh) run after the others, and with `tokenCmd` a fresh token is fetched for the role before each of them. On these routes a redirect to the sign-in page is what a successful logout looks like, so it counts as access for a role the policy allows (and as unclear for one it denies). Add your own with `--session-ending '<rules>'`.
 
 ## Limits
 

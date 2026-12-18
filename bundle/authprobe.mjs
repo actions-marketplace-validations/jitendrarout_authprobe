@@ -12657,6 +12657,7 @@ function expectedAccess(role, method, path) {
   return role.allow.some((r) => ruleMatches(r, method, path)) ? "allow" : "deny";
 }
 var SIGN_IN_LOCATION = /(^|[/?=&_-])(log_?in|sign_?in|sso|auth(orize)?|authenticate|session\/new|account\/login)([/?=&_#.-]|$)/i;
+var isSignInRedirect = (status, location) => status !== void 0 && status >= 300 && status < 400 && !!location && SIGN_IN_LOCATION.test(location);
 function observedAccess(status, rules = {}) {
   if (status === void 0) return "unclear";
   if (status >= 200 && status < 300) return "allow";
@@ -12786,7 +12787,9 @@ async function call(cfg, method, url, o = {}) {
 var abs = (cfg, u) => /^https?:\/\//i.test(u) ? u : cfg.baseUrl.replace(/\/$/, "") + (u.startsWith("/") ? u : "/" + u);
 var ok2 = (s) => s !== void 0 && s >= 200 && s < 300;
 var bearer3 = (t) => ({ authorization: `Bearer ${t}` });
-var shape = (s, hide) => hide.reduce((x, h) => h ? x.split(h).join("") : x, s).toLowerCase().replace(/[0-9a-f]{8}-[0-9a-f-]{27}|\d+/g, "#").replace(/\s+/g, " ").trim();
+var blankAttr = (tag, attr) => tag.replace(new RegExp(`\\b${attr}\\s*=\\s*("[^"]*"|'[^']*'|[^\\s>]*)`, "i"), `${attr}=""`);
+var maskVolatile = (s) => s.replace(/<input\b[^>]*>/gi, (tag) => /\btype\s*=\s*["']?hidden\b/i.test(tag) ? blankAttr(tag, "value") : tag).replace(/<meta\b[^>]*>/gi, (tag) => /\bname\s*=\s*["']?[\w-]*(csrf|xsrf|token)/i.test(tag) ? blankAttr(tag, "content") : tag).replace(/[A-Za-z0-9_+/=-]{20,}/g, (m) => /\d/.test(m) && /[A-Za-z]/.test(m) ? "~" : m);
+var shape = (s, hide) => maskVolatile(hide.reduce((x, h) => h ? x.split(h).join("") : x, s)).toLowerCase().replace(/[0-9a-f]{8}-[0-9a-f-]{27}|\d+/g, "#").replace(/\s+/g, " ").trim();
 async function runLifecycle({ cfg, endpoints, wanted }) {
   const results = [];
   const ran = /* @__PURE__ */ new Set();
@@ -12815,8 +12818,9 @@ async function runLifecycle({ cfg, endpoints, wanted }) {
         lc.secrets.push(token);
         const candidates = endpoints.filter((e) => e.method === "GET" && !e.public && !e.relativeTo && !/\{[^}]+\}/.test(e.path) && e !== logoutEp).slice(0, 8);
         let using;
+        const asApi = { ...bearer3(token), accept: Object.entries(cfg.extraHeaders ?? {}).find(([k]) => k.toLowerCase() === "accept")?.[1] ?? "application/json" };
         for (const c of candidates) {
-          const r = await call(cfg, "GET", abs(cfg, c.requestPath), { headers: bearer3(token) });
+          const r = await call(cfg, "GET", abs(cfg, c.requestPath), { headers: asApi });
           if (ok2(r.status)) {
             using = c;
             break;
@@ -12824,13 +12828,14 @@ async function runLifecycle({ cfg, endpoints, wanted }) {
         }
         if (!using) skip(id, label, "no GET endpoint accepted the fresh token, so there is nothing to compare before and after logout");
         else {
-          const out = await call(cfg, logoutEp.method, abs(cfg, logoutEp.requestPath ?? logoutEp.path), { headers: bearer3(token), ...logoutEp.method === "GET" ? {} : { body: "{}" } });
-          const again = await call(cfg, "GET", abs(cfg, using.requestPath), { headers: bearer3(token) });
+          const out = await call(cfg, logoutEp.method, abs(cfg, logoutEp.requestPath ?? logoutEp.path), { headers: asApi, ...logoutEp.method === "GET" ? {} : { body: "{}" } });
+          const again = await call(cfg, "GET", abs(cfg, using.requestPath), { headers: asApi });
           const ev = { method: "GET", url: abs(cfg, using.requestPath), status: again.status, note: `logout answered ${out.status ?? out.error}` };
           if (out.status === void 0 || out.status >= 500) push(id, label, "ERROR", "logout accepted", `logout request failed (${out.error ?? "HTTP " + out.status}); cannot judge`, ev);
           else if (out.status === 400 || out.status === 422) push(id, label, "ERROR", "logout accepted", `logout answered HTTP ${out.status}: it probably needs a body such as the refresh token; the token was not logged out`, ev);
           else if (out.status === 401 || out.status === 403 || out.status === 404) push(id, label, "SKIP", "-", `logout answered HTTP ${out.status} with the fresh token, so it was not logged out`, ev);
           else if (again.status === 401 || again.status === 403) push(id, label, "PASS", "the token is refused after logout", `HTTP ${again.status} on ${using.method} ${using.path} after logout (it answered 2xx before)`, ev);
+          else if (isSignInRedirect(again.status, again.location)) push(id, label, "PASS", "the token is refused after logout", `HTTP ${again.status} redirect to the sign-in page (${again.location}) on ${using.method} ${using.path} after logout (it answered 2xx before)`, ev);
           else if (ok2(again.status)) push(id, label, "FAIL", "the token is refused after logout", `${using.method} ${using.path} still answers HTTP ${again.status} with the token after logout answered HTTP ${out.status}: the token was not revoked`, ev);
           else push(id, label, "ERROR", "the token is refused after logout", `HTTP ${again.status ?? again.error} on ${using.method} ${using.path} after logout; not conclusive`, ev);
         }
@@ -13117,8 +13122,10 @@ function captureFrom(spec, r) {
 async function runFlows(cfg, flows, secrets) {
   const results = [];
   const cr = cfg.credentials;
+  const fresh = /* @__PURE__ */ new Map();
   const tokenFor = (who) => {
     if (who === "none") return {};
+    if (fresh.has(who)) return { token: fresh.get(who) };
     if (who === "main") return cr.valid ? { token: cr.valid } : { missing: "main (--token-env or --token-cmd)" };
     if (who === "other") return cr.otherUser ? { token: cr.otherUser } : { missing: "other (--other-user-token-env)" };
     const role = cfg.roles?.find((r) => r.name === who);
@@ -13138,6 +13145,14 @@ async function runFlows(cfg, flows, secrets) {
     if (need) {
       push("SKIP", "-", `needs credentials that were not given: ${need}`);
       continue;
+    }
+    fresh.clear();
+    for (const who of new Set(flow.steps.map((s) => s.as).filter((w) => w !== "none" && w !== "other"))) {
+      const t = cfg.refreshToken ? await cfg.refreshToken(who === "main" ? "valid" : who).catch(() => void 0) : void 0;
+      if (t) {
+        fresh.set(who, t);
+        secrets.push(t);
+      }
     }
     const vars = { rand: randomBytes2(4).toString("hex") };
     let outcome;
@@ -13172,7 +13187,8 @@ async function runFlows(cfg, flows, secrets) {
       const missingBody = (s.bodyContains ?? []).filter((x) => !r.body.includes(fill(x, vars)));
       const leakedBody = (s.bodyNotContains ?? []).filter((x) => r.body.includes(fill(x, vars)));
       if (statusOk && !missingBody.length && !leakedBody.length) continue;
-      const why = !statusOk ? `answered HTTP ${r.status}, expected ${describeExpect(s.expect)}` : leakedBody.length ? `the answer contains "${leakedBody[0]}", which it must not` : `the answer does not contain "${missingBody[0]}"`;
+      const refusedAs = !statusOk && s.as !== "none" && !fresh.has(s.as) && (r.status === 401 || isSignInRedirect(r.status, r.headers["location"]));
+      const why = (!statusOk ? `answered HTTP ${r.status}${isSignInRedirect(r.status, r.headers["location"]) ? ` (redirect to ${r.headers["location"]})` : ""}, expected ${describeExpect(s.expect)}` : leakedBody.length ? `the answer contains "${leakedBody[0]}", which it must not` : `the answer does not contain "${missingBody[0]}"`) + (refusedAs ? `. If the ${s.as} token or session had expired by the time the flows ran, this is not a real result; ${s.as === "main" ? "use --token-cmd" : `give role "${s.as}" a tokenCmd`} so authprobe fetches a fresh token before each flow` : "");
       if (s.setup) outcome = { status: "ERROR", expected: describeExpect(s.expect), actual: `the scene could not be set: ${label} ${why}`, ev };
       else outcome = { status: "FAIL", expected: describeExpect(s.expect), actual: `${label} ${why}`, ev };
       break;
@@ -13185,7 +13201,7 @@ async function runFlows(cfg, flows, secrets) {
 }
 
 // src/runner.ts
-var VERSION = true ? "0.12.2" : JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+var VERSION = true ? "0.12.3" : JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 var SAFE_METHODS = /* @__PURE__ */ new Set(["GET", "HEAD", "OPTIONS"]);
 var INCONCLUSIVE_STATUS = /* @__PURE__ */ new Set([404, 405, 410]);
 var NEEDS_BASELINE = /* @__PURE__ */ new Set(["AUTH-003", "AUTH-004", "AUTH-005", "AUTH-006", "AUTH-007", "AUTH-008", "AUTH-012", "AUTH-015", "AUTH-016", "AUTH-017", "AUTH-018", "AUTH-019", "AUTH-021", "AUTH-024", "AUTHZ-001", "AUTHZ-002", "AUTHZ-003", "AUTHZ-004", "AUTHZ-005", "AUTHZ-006", "JWTX-001", "CHAN-001", "CACHE-001", "MASS-001", "TENANT-001"]);
@@ -13790,7 +13806,21 @@ async function run2(cfg) {
     const rows = [];
     const missingShape = /* @__PURE__ */ new Map();
     const sum = { escalations: 0, blocked: 0, unclear: 0, matches: 0 };
-    const stats = new Map(roles.map((r) => [r.name, { probes: 0, allow: 0, unauthorized: 0, hasAllow: false, lateUnauthorized: 0, example: "" }]));
+    const stats = new Map(roles.map((r) => [r.name, { probes: 0, allow: 0, unauthorized: 0, refused: 0, hasAllow: false, lateUnauthorized: 0, example: "" }]));
+    const staleWarnings = [];
+    {
+      const age = Date.now() - Date.parse(startedAt);
+      const limit = cfg.staleTokenMs ?? 20 * 6e4;
+      for (const role of roles) {
+        const t = cfg.refreshToken ? await cfg.refreshToken(role.name).catch(() => void 0) : void 0;
+        if (t && t !== role.token) role.token = t;
+        if (role.token.length > 6 && !placeholders.some(([x]) => x === role.token)) {
+          secrets.push(role.token);
+          placeholders.push([role.token, rolePlaceholder(role.name).slice(1)]);
+        }
+        if (!t && age >= limit) staleWarnings.push(`role "${role.name}": its token was read when the run started, ${Math.round(age / 6e4)} minute(s) before the role matrix ran. If the application ends idle sessions sooner, this role's refusals are not real; give the role a tokenCmd so authprobe fetches a fresh token right before the matrix.`);
+      }
+    }
     const weight = (x) => RESETS_DATA.test(x.path) ? 4 : isSessionEnding(x) ? 3 : SAFE_METHODS.has(x.method) ? 0 : x.method === "DELETE" ? 2 : 1;
     const roleOrder = [...ordered].sort((a, b) => weight(a) - weight(b));
     for (const e of roleOrder) {
@@ -13842,6 +13872,8 @@ async function run2(cfg) {
         };
         const appLevel401 = r.status === 401 && wwwAuthSeen && !hdrOf(r.headers, "www-authenticate");
         let observed = appLevel401 ? "unclear" : observedAccess(r.status, { ...cfg.roleRules ?? {}, location: hdrOf(r.headers, "location") });
+        const endedSession = isSessionEnding(e) && isSignInRedirect(r.status, hdrOf(r.headers, "location"));
+        if (endedSession) observed = expected === "allow" ? "allow" : "unclear";
         if (observed === "unclear" && r.status !== void 0 && cfg.roleRules?.denyStatus?.includes(r.status)) {
           const norm3 = (b) => (b ?? "").toLowerCase().replace(/[0-9a-f]{8}-[0-9a-f-]{27}|\d+/g, "#").replace(/\s+/g, " ").trim();
           const key = `${e.method} ${e.path}`;
@@ -13863,6 +13895,7 @@ async function run2(cfg) {
         const st = stats.get(role.name);
         st.probes++;
         if (observed === "allow") st.allow++;
+        if (r.status === 401 && !appLevel401 || !endedSession && isSignInRedirect(r.status, hdrOf(r.headers, "location"))) st.refused++;
         if (r.status === 401 && !appLevel401) {
           st.unauthorized++;
           if (st.allow > 0 && expected === "allow") {
@@ -13922,9 +13955,10 @@ async function run2(cfg) {
         });
       }
     }
-    const warnings = [];
+    const warnings = [...staleWarnings];
     for (const [name, st] of stats) {
       if (st.probes >= 3 && st.unauthorized === st.probes) warnings.push(`role "${name}": every request was answered 401; its token looks invalid or expired`);
+      else if (st.probes >= 3 && st.refused === st.probes) warnings.push(`role "${name}": every request was refused (HTTP 401 or a redirect to the sign-in page); its token or session looks invalid or expired, so this role's column says nothing about the policy`);
       else if (st.lateUnauthorized > 0) warnings.push(`role "${name}": ${st.lateUnauthorized} request(s) were answered 401 where its policy allows access, after its token had already worked (first: ${st.example}). An earlier probe may have invalidated the token (for example by deleting the account), or this application answers 401 for denials. Treat the later answers for this role with care.`);
       else if (st.probes >= 3 && st.hasAllow && st.allow === 0) warnings.push(`role "${name}" never received a 2xx; check its token, or the sample ids and request bodies, before trusting its column`);
     }

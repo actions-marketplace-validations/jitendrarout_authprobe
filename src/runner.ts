@@ -12,7 +12,7 @@ import { maxLeakSeverity, scanLeaks, describeLeaks, setKnownHosts } from './leak
 import { runLifecycle } from './lifecycle.js';
 import { runFlows } from './flows.js';
 import { cookieMode, withCsrf } from './http.js';
-import { expectedAccess, observedAccess, ROLE_META, rolePlaceholder } from './roles.js';
+import { expectedAccess, isSignInRedirect, observedAccess, ROLE_META, rolePlaceholder } from './roles.js';
 import type { Credentials, GuardCheck, LeakFinding, Report, Result, RoleCell, RoleDef, RoleMatrix, RunConfig, Endpoint } from './types.js';
 
 // Single source of truth: package.json (dist/runner.js sits one level below the package root).
@@ -563,7 +563,19 @@ export async function run(cfg: RunConfig): Promise<Report> {
     const rows: RoleMatrix['rows'] = [];
     const missingShape = new Map<string, string | undefined>();
     const sum = { escalations: 0, blocked: 0, unclear: 0, matches: 0 };
-    const stats = new Map(roles.map((r) => [r.name, { probes: 0, allow: 0, unauthorized: 0, hasAllow: false, lateUnauthorized: 0, example: '' }]));
+    const stats = new Map(roles.map((r) => [r.name, { probes: 0, allow: 0, unauthorized: 0, refused: 0, hasAllow: false, lateUnauthorized: 0, example: '' }]));
+    // The matrix runs after every other check, which can take longer than the application's idle-session timeout. Fetch each
+    // role's token again now (roles with a tokenCmd); a role whose token came from the environment cannot be refetched, so say how old it is.
+    const staleWarnings: string[] = [];
+    {
+      const age = Date.now() - Date.parse(startedAt); const limit = cfg.staleTokenMs ?? 20 * 60_000;
+      for (const role of roles) {
+        const t = cfg.refreshToken ? await cfg.refreshToken(role.name).catch(() => undefined) : undefined;
+        if (t && t !== role.token) role.token = t;
+        if (role.token.length > 6 && !placeholders.some(([x]) => x === role.token)) { secrets.push(role.token); placeholders.push([role.token, rolePlaceholder(role.name).slice(1)]); }
+        if (!t && age >= limit) staleWarnings.push(`role "${role.name}": its token was read when the run started, ${Math.round(age / 60_000)} minute(s) before the role matrix ran. If the application ends idle sessions sooner, this role's refusals are not real; give the role a tokenCmd so authprobe fetches a fresh token right before the matrix.`);
+      }
+    }
     // Probing DELETE can remove the very account a role's token belongs to, which would make every later row for that role
     // meaningless (the token then answers 401). So reads go first, then writes, and DELETE last; reset routes stay at the very end.
     const weight = (x: { method: string; path: string }) => (RESETS_DATA.test(x.path) ? 4 : isSessionEnding(x) ? 3 : SAFE_METHODS.has(x.method) ? 0 : x.method === 'DELETE' ? 2 : 1);
@@ -592,6 +604,10 @@ export async function run(cfg: RunConfig): Promise<Report> {
         // A 401 without WWW-Authenticate, on a server that sends it for real authentication failures, is the route rejecting its input (a wrong code, a bad password), not the token.
         const appLevel401 = r.status === 401 && wwwAuthSeen && !hdrOf(r.headers, 'www-authenticate');
         let observed: RoleCell['observed'] = appLevel401 ? 'unclear' : observedAccess(r.status, { ...(cfg.roleRules ?? {}), location: hdrOf(r.headers, 'location') });
+        // On a logout-type route a redirect to the sign-in page is what success looks like. It cannot be told apart from a refusal,
+        // so it agrees with a policy that allows the role and is unclear for one that denies it.
+        const endedSession = isSessionEnding(e) && isSignInRedirect(r.status, hdrOf(r.headers, 'location'));
+        if (endedSession) observed = expected === 'allow' ? 'allow' : 'unclear';
         // Statuses declared as refusals (--deny-status 404) count only when the answer looks like the one for an id that does not exist.
         if (observed === 'unclear' && r.status !== undefined && cfg.roleRules?.denyStatus?.includes(r.status)) {
           const norm = (b: string | undefined): string => (b ?? '').toLowerCase().replace(/[0-9a-f]{8}-[0-9a-f-]{27}|\d+/g, '#').replace(/\s+/g, ' ').trim();
@@ -606,7 +622,7 @@ export async function run(cfg: RunConfig): Promise<Report> {
           if (ms !== undefined && ms === norm(r.body)) observed = 'deny';
         }
         cells[role.name] = { expected, observed, ...(r.status !== undefined ? { status: r.status } : {}) };
-        const st = stats.get(role.name)!; st.probes++; if (observed === 'allow') st.allow++; if (r.status === 401 && !appLevel401) { st.unauthorized++; if (st.allow > 0 && expected === 'allow') { st.lateUnauthorized++; st.example ||= label; } } if (expected === 'allow') st.hasAllow = true;
+        const st = stats.get(role.name)!; st.probes++; if (observed === 'allow') st.allow++; if ((r.status === 401 && !appLevel401) || (!endedSession && isSignInRedirect(r.status, hdrOf(r.headers, 'location')))) st.refused++; if (r.status === 401 && !appLevel401) { st.unauthorized++; if (st.allow > 0 && expected === 'allow') { st.lateUnauthorized++; st.example ||= label; } } if (expected === 'allow') st.hasAllow = true;
         if (observed === 'unclear') sum.unclear++; else if (observed === expected) sum.matches++; else if (expected === 'deny') sum.escalations++; else sum.blocked++;
       }
       const anonymous = results.find((x) => x.endpoint === label && x.scenarioId === 'AUTH-001')?.evidence?.status;
@@ -638,9 +654,10 @@ export async function run(cfg: RunConfig): Promise<Report> {
         });
       }
     }
-    const warnings: string[] = [];
+    const warnings: string[] = [...staleWarnings];
     for (const [name, st] of stats) {
       if (st.probes >= 3 && st.unauthorized === st.probes) warnings.push(`role "${name}": every request was answered 401; its token looks invalid or expired`);
+      else if (st.probes >= 3 && st.refused === st.probes) warnings.push(`role "${name}": every request was refused (HTTP 401 or a redirect to the sign-in page); its token or session looks invalid or expired, so this role's column says nothing about the policy`);
       else if (st.lateUnauthorized > 0) warnings.push(`role "${name}": ${st.lateUnauthorized} request(s) were answered 401 where its policy allows access, after its token had already worked (first: ${st.example}). An earlier probe may have invalidated the token (for example by deleting the account), or this application answers 401 for denials. Treat the later answers for this role with care.`);
       else if (st.probes >= 3 && st.hasAllow && st.allow === 0) warnings.push(`role "${name}" never received a 2xx; check its token, or the sample ids and request bodies, before trusting its column`);
     }
