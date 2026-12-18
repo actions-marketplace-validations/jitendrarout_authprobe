@@ -13181,7 +13181,7 @@ async function runFlows(cfg, flows, secrets) {
 }
 
 // src/runner.ts
-var VERSION = true ? "0.12.1" : JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+var VERSION = true ? "0.12.2" : JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 var SAFE_METHODS = /* @__PURE__ */ new Set(["GET", "HEAD", "OPTIONS"]);
 var INCONCLUSIVE_STATUS = /* @__PURE__ */ new Set([404, 405, 410]);
 var NEEDS_BASELINE = /* @__PURE__ */ new Set(["AUTH-003", "AUTH-004", "AUTH-005", "AUTH-006", "AUTH-007", "AUTH-008", "AUTH-012", "AUTH-015", "AUTH-016", "AUTH-017", "AUTH-018", "AUTH-019", "AUTH-021", "AUTH-024", "AUTHZ-001", "AUTHZ-002", "AUTHZ-003", "AUTHZ-004", "AUTHZ-005", "AUTHZ-006", "JWTX-001", "CHAN-001", "CACHE-001", "MASS-001", "TENANT-001"]);

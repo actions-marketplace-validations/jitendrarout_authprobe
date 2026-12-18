@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.2
+
+- GitHub Action renamed to "authprobe API Security Test" for the GitHub Marketplace (the name "authprobe" is taken there). Use it as `uses: jitendrarout/authprobe@v0`.
+- CI and the action use `actions/checkout@v6` and `actions/setup-node@v6` (Node 24 runners).
+- Repository URL filled in everywhere, including the SARIF `informationUri`.
+- No change to checks or command-line behaviour.
+
 ## 0.12.1 (fixes from runs against real applications)
 
 - Flows, SESS-001, ENUM-001/002 and the OAuth checks now use the same request rules as the main pass: the session cookie (`--session-cookie`) and the CSRF cookie/header. Before, they sent a bare bearer token.
