@@ -28,7 +28,7 @@ const SAMPLES = {
   go: { port: 18104, cmd: ['/tmp/go-sample', []], note: 'token accepted in URL query; /api/shadow open' },
   php: { port: 18105, cmd: ['php', ['-S', '127.0.0.1:18105', 'index.php']], note: 'alg:none accepted; /api/shadow open' },
   rust: { port: 18106, cmd: [join(here, 'rust/target/release/sample-api'), []], note: '/api/shadow open' },
-  nestjs: { port: 18107, cmd: ['node', ['dist/main.js']], exclude: ['node_modules', 'dist'], kind: 'real NestJS 10', note: 'CORS reflects any Origin with credentials; /api/shadow open' },
+  nestjs: { port: 18107, cmd: ['node', ['dist/main.js']], exclude: ['node_modules', 'dist'], kind: 'real NestJS 11', note: 'CORS reflects any Origin with credentials; /api/shadow open' },
   'java-spring': { port: 18108, cmd: ['java', ['-cp', 'out', 'shimrt.Server']], exclude: ['shim', 'out'], kind: 'Spring-style shim (JDK HttpServer)', prep: ['bash', ['-c', 'rm -rf out && mkdir out && javac -parameters -d out $(find shim src -name "*.java")']], note: '/api/shadow open' },
   'ruby-sinatra': { port: 18109, cmd: ['ruby', ['app.rb']], exclude: ['shim'], kind: 'Sinatra-style shim (raw TCPServer)', note: 'trusts X-Forwarded-For: 127.0.0.1 to skip auth; /api/shadow open' },
   'php-laravel': { port: 18110, cmd: ['php', ['-S', '127.0.0.1:18110', 'shim/index.php']], exclude: ['shim'], kind: 'Laravel-style shim (php -S)', note: 'accepts any scheme word, not just Bearer; /api/shadow open' },
