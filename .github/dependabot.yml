@@ -15,6 +15,8 @@ updates:
 
   # Sample APIs used as test targets (not shipped in the npm package or the bundle).
   # One grouped pull request per week keeps them free of known-vulnerable dependencies.
+  # Major versions are upgraded by hand: CI does not run the samples, and a framework major
+  # (Express 5, NestJS 12) can change routing that the published sample reports depend on.
   - package-ecosystem: npm
     directories: ["/examples/express", "/examples/nestjs"]
     schedule: { interval: weekly }
@@ -22,6 +24,6 @@ updates:
       examples:
         patterns: ["*"]
     ignore:
-      - dependency-name: "@types/node"
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     commit-message: { prefix: "examples" }
